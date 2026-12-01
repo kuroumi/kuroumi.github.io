@@ -1444,8 +1444,8 @@ button.rqf{border:1px solid var(--g2);background:#fff;border-radius:4px;padding:
 .ms-note{display:flex;align-items:center;gap:6px;font-size:12px;color:#868e96;margin-top:8px}
 .ms-man{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ms-iss{display:flex;align-items:center;gap:6px;font-size:13px;color:#d9480f}
-.ms-act{display:flex;gap:8px}
-.ms-act .rm-cta{flex:1}
+.ms-act{display:flex;flex-direction:column;gap:8px}.ms-act .btn{width:100%;height:40px!important}
+.ms-act .rm-cta{flex:none}
 .ms-act>.btn:first-child{height:40px}
 .card.rspost,.card.rspost .cb{background:#f8f9fa!important}
 .main.ro .card.rmband{--gl:20px;--gr:32px}
@@ -4572,7 +4572,7 @@ function methodStep(){
   ${o.warn?`<div class="callout" data-e="ms-warn"><span class="o" style="display:inline-flex">${ic('flag',15)}</span><div class="grow">${esc(o.warn)}</div></div>`:''}
   ${man}
   ${iss.length?`<div class="ms-iss">${ic('alertCircle',14)} Fix ${iss.length} issue${iss.length>1?'s':''} before submitting. <button class="link sm" data-a="showIssues">Show issues</button></div>`:''}
-  <div class="ms-act"><button class="btn" data-a="rmBack">Back</button><button class="btn dark rm-cta" data-a="submit" ${iss.length||ro?'disabled':''}>${o.manual?'Submit':'Submit'}</button></div></div>`;
+  <div class="ms-act"><button class="btn dark rm-cta" data-a="submit" ${iss.length||ro?'disabled':''}>Submit</button><button class="btn ms-back" data-a="rmBack">Back</button></div></div>`;
  const r=routeInfo();
  const R=o.manual?`<div class="rm-r-p pp-w"><div class="rm-stage ctr"><div class="pp"><div class="pp-h"><span class="pp-ic">${ic('edit',18)}</span><div class="pp-hm"><b>Manual entry</b><span>Use this if you already submitted outside Ascertain</span></div></div><div class="pp-sec">We’ll record</div><div class="pp-rows">${[['Payer',PAYER().name],['Submitted via',S.manVia||'Phone'],['Reference #',S.manRef||'—'],['Documents',`${attachedFiles().length} attached`]].map(([l,v])=>`<div class="pp-r"><span class="pp-l">${l}</span><span class="pp-v">${esc(v)}</span></div>`).join('')}</div><div class="pp-f m" style="font-size:12px;color:#868e96">Status checks start after you submit.</div></div></div></div>`
   :r.fax?`<div class="rm-r-p"><div class="rm-stage"><div class="rm-sheet" style="transform:scale(${S.rmZ||1})">${faxSheet(380)}</div></div><div class="rm-tb"><button class="ib" data-a="rmCopy" data-tip="Copy link">${ic('copy2',16)}</button><span class="rm-tbd"></span><span class="rm-fn">Fax cover — ${esc(r.r.replace(/,.*$/,''))}.pdf</span><button class="ib" data-a="rmDl" data-tip="Download">${ic('download',16)}</button><span class="rm-tbd"></span><button class="ib" data-a="rmZoom" data-v=".1" data-tip="Zoom in">${ic('plus2',16)}</button><button class="ib" data-a="rmZoom" data-v="-.1" data-tip="Zoom out">${ic('minus',16)}</button><button class="ib" data-a="rmZr" data-tip="Reset">${ic('reload',16)}</button></div></div>`
