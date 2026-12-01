@@ -1501,6 +1501,7 @@ button.rqf{border:1px solid var(--g2);background:#fff;border-radius:4px;padding:
 @keyframes hdOut{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-4px)}}
 .banner .bh{border-bottom:1px solid var(--g1)!important;border-radius:8px!important}
 .ghl.hdrop .ghr.hgo{cursor:pointer;transition:background-color .15s ease}.ghl.hdrop .ghr.hgo:hover{background:#f8f9fa}.ghl.hdrop .ghr.hgo .iconbtn{color:#adb5bd}.ghl.hdrop .ghr.hgo:hover .iconbtn{color:#343a40}
+.insd{display:inline-block;width:7px;height:7px;border-radius:50%;background:#0ca678;margin:0 7px 1px 0;vertical-align:middle;cursor:help;box-shadow:0 0 0 2px #e6fcf5}.insd.off{background:#e03131;box-shadow:0 0 0 2px #fff5f5}
 </style>
 </head>
 <body>
@@ -1727,16 +1728,16 @@ function allIssues0(){
  const a=[];
  if(T.scn==='nw'){
   const pt=S.files.find(f=>f.cat==='PT eval'&&f.att);
-  if(!pt)a.push({id:'pt',sec:'att',sev:'block',title:'PT evaluation missing',why:`The plan won’t review a SNF admission without a PT evaluation from this stay. Epic is checked every 15 minutes (last check ${S.nw.lastCheck}).`,fix:{l:S.nw.checking?'Checking Epic…':'Check Epic now',a:'nwCheckPT'}});
-  else if(pt.rev==='pending')a.push({id:'pt',sec:'att',sev:'block',title:'PT evaluation auto-attached — needs review',why:`The Documentation Agent attached “${pt.n}” when it arrived in Epic. Confirm it’s the right document before submitting.`,fix:{l:'Looks right',a:'docOk',v:pt.no}});
-  if(!S.nw.physOk)a.push({id:'phys',sec:'prov',sev:'block',title:'Accepting physician not confirmed',why:`${esc(S.nw.phys)} was filled in from Bayview’s directory. The plan returns SNF requests when the accepting physician isn’t confirmed with the facility.`,fix:{l:'Confirm physician',a:'nwConfirmPhys'}});
-  if(!S.nw.secQueued)a.push({id:'sec',sec:'ins',sev:'info',title:'Secondary payer found: NY Medicaid (LTC)',why:'Came in automatically from the CarePort referral. Medicaid needs its own request after the primary decides, so this doesn’t block submitting to Aetna.',fix:{l:'Queue after primary',a:'nwQueueSec'}});
+  if(!pt)a.push({id:'pt',sec:'att',sev:'block',title:'Add missing PT evaluation',why:`The plan won’t review a SNF admission without a PT evaluation from this stay. Epic is checked every 15 minutes (last check ${S.nw.lastCheck}).`,fix:{l:S.nw.checking?'Checking Epic…':'Check Epic now',a:'nwCheckPT'}});
+  else if(pt.rev==='pending')a.push({id:'pt',sec:'att',sev:'block',title:'Review PT evaluation',why:`The Documentation Agent attached “${pt.n}” when it arrived in Epic. Confirm it’s the right document before submitting.`,fix:{l:'Looks right',a:'docOk',v:pt.no}});
+  if(!S.nw.physOk)a.push({id:'phys',sec:'prov',sev:'block',title:'Confirm accepting physician',why:`${esc(S.nw.phys)} was filled in from Bayview’s directory. The plan returns SNF requests when the accepting physician isn’t confirmed with the facility.`,fix:{l:'Confirm physician',a:'nwConfirmPhys'}});
+  if(!S.nw.secQueued)a.push({id:'sec',sec:'ins',sev:'info',title:'Queue NY Medicaid (LTC) as secondary payer',why:'Came in automatically from the CarePort referral. Medicaid needs its own request after the primary decides, so this doesn’t block submitting to Aetna.',fix:{l:'Queue after primary',a:'nwQueueSec'}});
  }else{
-  if(T.plan==='PPO')a.push({id:'ppo',sec:'ins',sev:'info',title:'No auth required on this PPO plan',why:'Humana Gold Choice PPO doesn’t need a referral or auth for in-network specialist follow-ups or routine labs.',fix:{l:'Mark as no auth',a:'mark',v:'noauth'}});
-  if(!hasLabs())a.push({id:'labs',sec:'codes',sev:'block',title:'Lab codes missing',why:'The lab order lists a lipid panel and CMP, but only 99214 is on the case. This happens on about half of Florida cases and leads to partial approvals.',fix:{l:'Add 80061 + 80053',a:'stAddLabs'}});
-  const dup=dupDx();if(dup)a.push({id:'dup',sec:'codes',sev:'block',title:`Duplicate diagnosis code ${dup}`,why:'Humana rejects requests that repeat a diagnosis code, so Submit stays off until it’s removed.',fix:{l:'Remove duplicate',a:'stDedupe'}});
-  if(T.route==='pcp'&&!S.st.faxFixed)a.push({id:'fax',sec:'sub',sev:'block',title:'Last fax to the PCP failed',why:`On Nov 12 the fax went to ${SC().ehrPcp.fax} — the EHR fax for ${SC().ehrPcp.name} — with no fax tone. The PCP from Humana’s eligibility response faxes at ${SC().pcp.fax}.`,fix:{l:`Send to ${SC().pcp.fax}`,a:'stFixFax'}});
-  if(T.route==='portalfax')a.push({id:'pfx',sec:'sub',sev:'block',title:'Portal shown, but this plan routes by fax',why:'Availity lists a portal for this plan, but Florida Humana HMO referrals must be faxed. Portal submissions for this plan come back unprocessed.',fix:{l:'Route by fax to PCP',a:'stRouteFax'}});
+  if(T.plan==='PPO')a.push({id:'ppo',sec:'ins',sev:'info',title:'Mark as no auth required',why:'Humana Gold Choice PPO doesn’t need a referral or auth for in-network specialist follow-ups or routine labs.',fix:{l:'Mark as no auth',a:'mark',v:'noauth'}});
+  if(!hasLabs())a.push({id:'labs',sec:'codes',sev:'block',title:'Add missing lab codes',why:'The lab order lists a lipid panel and CMP, but only 99214 is on the case. This happens on about half of Florida cases and leads to partial approvals.',fix:{l:'Add 80061 + 80053',a:'stAddLabs'}});
+  const dup=dupDx();if(dup)a.push({id:'dup',sec:'codes',sev:'block',title:`Remove duplicate diagnosis code ${dup}`,why:'Humana rejects requests that repeat a diagnosis code, so Submit stays off until it’s removed.',fix:{l:'Remove duplicate',a:'stDedupe'}});
+  if(T.route==='pcp'&&!S.st.faxFixed)a.push({id:'fax',sec:'sub',sev:'block',title:'Update the PCP fax number',why:`On Nov 12 the fax went to ${SC().ehrPcp.fax} — the EHR fax for ${SC().ehrPcp.name} — with no fax tone. The PCP from Humana’s eligibility response faxes at ${SC().pcp.fax}.`,fix:{l:`Send to ${SC().pcp.fax}`,a:'stFixFax'}});
+  if(T.route==='portalfax')a.push({id:'pfx',sec:'sub',sev:'block',title:'Route by fax to the PCP',why:'Availity lists a portal for this plan, but Florida Humana HMO referrals must be faxed. Portal submissions for this plan come back unprocessed.',fix:{l:'Route by fax to PCP',a:'stRouteFax'}});
  }
  return T.readiness?a:a.filter(i=>i.sev==='info');
 }
@@ -1815,18 +1816,18 @@ function left(){
  const po=p==='approved'||(S.filed&&p!=='denied')?'done':p==='denied'?'denied':'future';
  const tasks=TASKS[T.scn];
  const steps=[
-  {id:'cc',n:'Case creation',st:'done',c:T.scn==='nw'?'Epic + CarePort':'Epic'},
-  {id:'det',n:'Details',st:det,c:`${tasks.length} tasks`},
-  {id:'sub',n:'Submission',st:S.submitting?'active':S.subErr?'block':sub,c:S.submitting?'Submitting…':S.subErr?'Didn’t go through':p==='ingesting'?'':S.rmManual?'Manual entry':routeInfo().m},
-  {id:'stc',n:'Status check',st:stc,c:p==='submitted'?(S.calls.filter(c=>c.kind==='voice').length?`${S.calls.filter(c=>c.kind==='voice').length} call(s)`:'Scheduled'):''},
-  {id:'po',n:'Payer outcome',st:po,c:p==='approved'?'Approved':p==='denied'?'Denied':''},
+  {id:'cc',n:'Case Creation',st:'done',c:T.scn==='nw'?'Epic + CarePort':'Epic'},
+  {id:'det',n:'Review Details',st:det,c:`${tasks.length} tasks`},
+  {id:'sub',n:'Submit Request',st:S.submitting?'active':S.subErr?'block':sub,c:S.submitting?'Submitting…':S.subErr?'Didn’t go through':p==='ingesting'?'':S.rmManual?'Manual entry':routeInfo().m},
+  {id:'stc',n:'Status Check',st:stc,c:p==='submitted'?(S.calls.filter(c=>c.kind==='voice').length?`${S.calls.filter(c=>c.kind==='voice').length} call(s)`:'Scheduled'):''},
+  {id:'po',n:'Payer Outcome',st:po,c:p==='approved'?'Approved':p==='denied'?'Denied':''},
  ];
  if(S.resolution){steps[2].st='done';steps[2].c='Not needed';steps[3].st='done';steps[3].c='Not needed';steps[4].st='done';steps[4].c=S.resolution.type==='noauth'?'No auth required':'Auth on file'}
  const miss=p==='ingesting'?null:missingReqs();
  let h=`<aside class="left"><div class="leftscroll" data-sk="left">
   ${ptCard()}
   <div class="prog">
-   <div class="ph" data-a="toggle" data-v="progOpen"><span class="m" style="display:inline-flex">${ic(S.progOpen?'chevU':'chevD',16)}</span><span>Progress</span></div>${S.progOpen?'':progBar()}`;
+   <div class="ph" data-a="toggle" data-v="progOpen"><span class="m" style="display:inline-flex">${ic(S.progOpen?'chevU':'chevD',16)}</span><span>Prior Authorization</span></div>${S.progOpen?'':progBar()}`;
  if(S.progOpen){
   h+=`<div class="steps">`;
   steps.forEach(s=>{
@@ -3968,7 +3969,7 @@ function ptCard(){
  const f=(l,v,cls='')=>{const plain=String(v).replace(/<[^>]+>/g,'').trim();return `<div class="${cls}"><div class="lbl">${l}</div><div class="val pv"><span>${v}</span><button class="cpy" data-a="copyVal" data-v="${esc(plain)}" data-tip="Copy ${esc(l.toLowerCase())}">${ic('copy2',14)}</button></div></div>`};
  const created=T.scn==='nw'?'11/16/2026':'11/03/2026';
  const more=S.addl?`<div class="pt-more" data-x="ptmore">${f('Age · Sex',`${P.age} · ${P.sex}`)}${f('Phone',P.phone)}${f('Address',P.addr,'span2')}${f('State',P.state)}${f('Source',P.ref)}${f('Voice AI',CALLAB[S.vc.callab]||'Callable')}${S.authNo?f('Authorization #',S.authNo):''}</div>`:'';
- return `<div class="pt pt2"><div class="pt-st">${statusChip()}</div>${f('Auth for',SC().authFor)}${f('First name',fn)}${f('Last name',ln)}${f('DOB',P.dob)}${f('MRN',P.mrn)}${f('Created date',created)}${f('Service date',SC().svcDate)}${f('Insurance plan',`${pay.name.replace(/ \((HMO|PPO)\)$/,'')} · ${pay.type}`)}${f('Member ID',esc(S.memberId))}
+ return `<div class="pt pt2"><div class="pt-st">${statusChip()}</div>${f('Auth for',SC().authFor)}${f('First name',fn)}${f('Last name',ln)}${f('DOB',P.dob)}${f('MRN',P.mrn)}${f('Created date',created)}${f('Service date',SC().svcDate)}${f('Insurance plan',`<span class="insd ${S.eligInactive?'off':''}" data-tip="${S.eligInactive?'Coverage inactive':'Coverage active'}"></span>${pay.name.replace(/ \((HMO|PPO)\)$/,'')} · ${pay.type}`)}${f('Member ID',esc(S.memberId))}
   <div class="pt-tog"><button class="link sm pt-tb" data-a="toggle" data-v="addl"><span class="m" style="display:inline-flex">${ic(S.addl?'chevU':'chevD',16)}</span>${S.addl?'Show less details':'Additional details'}</button>${more}</div></div>`;
 }
 document.addEventListener('mousedown',e=>{if(S.addl&&!e.target.closest('.pt-tog')){S.addl=false;render()}});
@@ -4018,7 +4019,7 @@ function ptCard(){
  const who=S.assigned?'Christine (you)':ASSIGNEE[T.scn];
  const dateF=HAS_APPT[T.scn]?f('Service date',SC().svcDate,'','Appointment date for this visit'):f('Service date','<span class="m">—</span>','nocpy','No appointment on this case yet');
  const more=S.addl?`<div class="pt-more" data-x="ptmore">${f('Age · Sex',`${P.age} · ${P.sex}`)}${f('Phone',P.phone)}${f('Address',P.addr,'span2')}${f('State',P.state)}${f('Source',P.ref)}${f('Voice AI',CALLAB[S.vc.callab]||'Callable')}${!HAS_APPT[T.scn]?f(SC().dateLbl||'Planned date',SC().svcDate):''}${S.authNo?f('Authorization #',S.authNo):''}</div>`:'';
- return `<div class="pt pt2">${who?f('Assigned to',who):f('Assigned to','<span class="m">Unassigned</span>','nocpy')}${f('Created date',created)}${f('First name',fn)}${f('Last name',ln)}${f('DOB',P.dob)}${f('MRN',P.mrn)}${f('Auth for',SC().authFor)}${dateF}${f('Insurance plan',`${pay.name.replace(/ \((HMO|PPO)\)$/,'')} · ${pay.type}`)}${f('Member ID',esc(S.memberId))}
+ return `<div class="pt pt2">${who?f('Assigned to',who):f('Assigned to','<span class="m">Unassigned</span>','nocpy')}${f('Created date',created)}${f('First name',fn)}${f('Last name',ln)}${f('DOB',P.dob)}${f('MRN',P.mrn)}${f('Auth for',SC().authFor)}${dateF}${f('Insurance plan',`<span class="insd ${S.eligInactive?'off':''}" data-tip="${S.eligInactive?'Coverage inactive':'Coverage active'}"></span>${pay.name.replace(/ \((HMO|PPO)\)$/,'')} · ${pay.type}`)}${f('Member ID',esc(S.memberId))}
   <div class="pt-tog"><button class="link sm pt-tb" data-a="toggle" data-v="addl"><span class="m" style="display:inline-flex">${ic(S.addl?'chevU':'chevD',16)}</span>${S.addl?'Show less details':'Additional details'}</button>${more}</div></div>`;
 }
 
