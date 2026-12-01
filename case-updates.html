@@ -1206,6 +1206,283 @@ button.rqf{border:1px solid var(--g2);background:#fff;border-radius:4px;padding:
 .pbar{padding:10px 8px 2px;cursor:pointer}
 .pbar-t{display:flex;justify-content:space-between;font-size:12px;line-height:18px;color:#495057;margin-bottom:6px}.pbar-t .m{color:#868e96}
 .pbar-tr{height:4px;border-radius:2px;background:#e9ecef;overflow:hidden}.pbar-tr i{display:block;height:100%;border-radius:2px;transition:width .5s cubic-bezier(.22,1,.36,1),background-color .3s}
+
+/* 2.16 */
+.cqseg{display:flex;background:#f1f3f5;border-radius:6px;padding:3px;margin-bottom:-4px}
+.cqseg button{flex:1;height:28px;border:0;background:none;border-radius:4px;font-size:12.5px;color:#868e96;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
+.cqseg button:hover{color:#343a40}
+.cqseg button.on{background:#fff;color:#212529;box-shadow:0 1px 1px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05)}
+.cqdot{min-width:16px;height:16px;padding:0 5px;border-radius:8px;background:#fff4e6;color:#d9480f;font-size:11px;line-height:16px;font-weight:500}
+.cqw{gap:18px!important}
+.cq{display:flex;flex-direction:column;gap:8px}
+.cq-q{display:flex;gap:6px;font-size:14px;line-height:20px;color:#343a40}
+.cq-i{color:#495057;min-width:16px}
+.cq-sel,.cq-box,.cq-st{margin-left:22px}
+.cq-sel{display:flex;align-items:center;gap:8px}
+.cq-sw{flex:1;position:relative;display:flex;align-items:center}
+.cq-sw select{width:100%;height:30px;border:1px solid var(--g2);border-radius:5px;padding:0 54px 0 8px;font-size:13px;color:#343a40;background-color:#fff;transition:border-color .18s ease,background-color .18s ease}
+.cq-sw .cq-n{position:absolute;right:30px}
+.cq.un .cq-sw select{color:#868e96}
+.cq-box{border:1px solid var(--g1);border-radius:6px;padding:4px;display:flex;flex-direction:column;transition:border-color .18s ease,background-color .18s ease}
+.cq.lit .cq-box,.cq.lit .cq-sw select{border-color:#c5e0fc;background-color:#f0f7ff}
+.cq-opt{display:flex;align-items:center;gap:10px;height:34px;padding:0 8px;border:0;background:none;border-radius:4px;font-size:14px;color:#343a40;text-align:left;cursor:pointer;transition:background-color .15s ease}
+.cq-opt:hover:not(:disabled){background:rgba(0,0,0,.03)}
+.cq-opt:disabled{cursor:default}
+.cq-r{width:16px;height:16px;border-radius:50%;border:1px solid #ced4da;background:#fff;flex:none;transition:border .15s ease}
+.cq-opt.on .cq-r{border:5px solid #212529}
+.cq-n{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;border-radius:4px;background:#f1f3f5;color:#495057;font-size:10.5px;line-height:16px;cursor:pointer;border:1px solid transparent;transition:background-color .15s ease,color .15s ease}
+.cq-n.out{background:#fff;border-color:#d0bfff;color:#6741d9}
+.cq-n:hover{background:#e7f5ff;color:#1971c2}
+.cq-st{display:flex;align-items:center;gap:6px;font-size:12px;line-height:17px;color:#868e96;flex-wrap:wrap}
+.cq-st.no{color:#d9480f}
+.cq-st.rev{color:#6741d9}
+.cq-st svg{flex:none}
+.cq-st.no{flex-wrap:nowrap;align-items:flex-start}.cq-st.no svg{margin-top:1px}.cq-tx{flex:1;min-width:0}.cq-tx .m{color:#868e96}.cq-tx .link.sm{display:inline;margin-left:2px}
+.cq-st .link.sm{font-size:12px;height:auto;padding:0}
+.lk-req{font-size:11px;line-height:16px;padding:0 6px;border-radius:4px;margin-left:4px;background:#fff5f5;color:#c92a2a;font-weight:500;white-space:nowrap}
+.lk-req.opt{background:#f1f3f5;color:#868e96}
+.lk-tr{flex-basis:100%;font-size:12px;line-height:17px;color:#868e96;display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}
+.lk-tr.no{color:#c92a2a}
+.lk-tt{border:0;background:none;padding:0;font-size:12px;line-height:17px;color:#868e96;cursor:pointer;text-decoration:underline;text-decoration-color:#dee2e6;text-underline-offset:2px}
+.lk-tt:hover{color:#343a40;text-decoration-color:currentColor}
+.lk-tree{flex-basis:100%;display:flex;flex-direction:column;gap:3px;margin:6px 0 2px;padding:2px 0 2px 10px;border-left:2px solid #e9ecef;font-size:12px;line-height:17px}
+.lk-tree.enter-e{animation:ghIn .2s cubic-bezier(.22,1,.36,1) both}
+.lk-op{font-size:11px;color:#adb5bd}
+.lk-tc{display:flex;align-items:center;gap:6px;color:#495057}
+.lk-tc svg{color:#e03131;flex:none}
+.lk-tc.ok svg{color:#0ca678}
+.lkt.warn{background:#fff4e6;color:#d9480f;display:inline-flex;align-items:center;gap:3px;cursor:help}
+.lkc.warn{border-color:#ffd8a8}
+.lkc-act.on{opacity:1}
+.lkc-act{align-items:center}
+.lkc-act .btn.xs{height:24px;padding:0 8px;font-size:12px;border-radius:5px;margin-left:4px}
+.lk-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 16px;border:1px dashed var(--g2);border-radius:6px;text-align:center;font-size:12.5px;line-height:18px;color:#868e96;background:#fff}
+.lk-empty b{font-size:14px;font-weight:500;color:#343a40}
+.lk-empty .btn{margin-top:4px}
+.lkchk{font-size:12px;color:#868e96;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:help}
+.prbar-r .lkre{width:28px;height:28px;color:#868e96;margin:0 4px 0 -2px}
+.prbar-r .lkre:hover{background:#f1f3f5;color:#343a40}
+.esr-list{max-height:336px;overflow-y:auto;display:flex;flex-direction:column}.esr-list .esr-r{flex:none;min-height:50px}.dp2-r mark{background:#fff3bf;color:inherit;border-radius:2px;padding:0 1px}
+.esr-tag{font-size:10.5px;line-height:16px;padding:0 6px;border-radius:4px;font-weight:500;white-space:nowrap;flex:none;cursor:help}
+.esr-tag.st{background:#e6fcf5;color:#0b7a55}
+.esr-tag.ep{background:#f1f3f5;color:#495057}
+.mdoc{color:#adb5bd;display:inline-flex}
+.dp2-tabs{gap:4px!important;padding:0 10px!important}
+.dp2-tabs button{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:0;background:none;border-radius:6px;font-size:14px;font-weight:500;color:#868e96;cursor:pointer;transition:background-color .18s ease,color .18s ease}
+.dp2-tabs button .m{font-size:12px;font-weight:400}
+.dp2-tabs button:hover{color:#343a40}
+.dp2-tabs button.on{background:#fff;color:#000;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.epx-note{display:flex;gap:6px;align-items:flex-start;font-size:12px;line-height:17px;color:#868e96;padding:10px 16px;border-bottom:1px solid #f1f3f5}
+.epx-note svg{flex:none;margin-top:1px}
+.pv .m{color:#868e96}
+/* 2.17 */
+.dp2-r.meta>span:not(.dp2-ic){color:#adb5bd}.dp2-r.meta{height:28px}.dmic{opacity:.4}
+.dp2-r.meta .dp2-n:hover{color:#495057}
+.dp2-r.meta mark{background:#fff9db;color:#868e96}
+.dpeye{width:16px;height:16px;margin-right:11px;flex:none;border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;color:#868e96;border-radius:4px;cursor:pointer}
+.dpeye:hover{color:#212529;background:#e9ecef}
+.dimp{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border:1px solid #dee2e6;background:#fff;border-radius:4px;font-size:12px;line-height:16px;color:#495057;cursor:pointer;flex:none;transition:background-color .15s ease,border-color .15s ease}
+.dimp:hover:not(:disabled){background:#f8f9fa;border-color:#ced4da;color:#212529}
+.dimp:disabled{opacity:.7;cursor:default}
+.dp2-more{display:flex;align-items:center;gap:10px;padding:10px 13px;font-size:12px;color:#868e96}
+.dpf-w{position:relative;display:inline-flex}
+.dpf-n{min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#1c7ed6;color:#fff;font-size:10.5px;line-height:16px;font-weight:500}
+.dpf-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;width:240px;background:#fff;border:1px solid var(--g1);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 12px 24px -6px rgba(0,0,0,.12);padding:6px}
+.dpf-menu.enter{animation:ghIn .2s cubic-bezier(.22,1,.36,1) both}.dpf-menu.leave{animation:ghOut .12s ease-in both}
+.dpf-g{font-size:11.5px;font-weight:500;color:#868e96;padding:8px 8px 4px}
+.dpf-i{display:flex;align-items:center;gap:8px;width:100%;height:30px;padding:0 8px;border:0;background:none;border-radius:5px;font-size:13px;color:#343a40;text-align:left;cursor:pointer}
+.dpf-i:hover{background:#f8f9fa}
+.dpf-i .dcb{margin:0;pointer-events:none}
+.dpf-sc{max-height:220px;overflow-y:auto}
+.dpf-f{border-top:1px solid var(--g1);margin-top:6px;padding:6px 8px 2px;display:flex;justify-content:flex-end}
+.lk-err{flex-basis:100%;display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:17px;color:#c92a2a}
+.lk-err svg{flex:none}
+.lk-row .btn.xs.err{border-color:#ffc9c9;color:#c92a2a}
+.lk-row .btn.xs.err:hover{background:#fff5f5}
+.tb-st{display:inline-flex;align-items:center;margin-left:0}.tb-lk{display:inline-flex;margin-right:0}.tb-st .pill,.tb-st>*{transform:scale(.92);transform-origin:left center}
+.crumb a.tb-pt{font-family:var(--roboto);font-size:16px;line-height:20px;font-weight:700;color:var(--text);display:inline;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color .15s ease,color .15s ease}
+.crumb a.tb-pt:hover{color:#1c7ed6;text-decoration-color:currentColor}
+.mn-h{cursor:pointer}
+.mn-t{flex:none}
+.mn-s{font-size:13px;font-weight:400;color:#868e96;margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.card.mini{padding-bottom:0}
+.card.mini{padding-top:0!important}.card.mini .ch{border-bottom:0;padding:12px 16px!important;min-height:48px;border-radius:0 0 8px 8px;background:transparent}
+.card.mini{margin-bottom:12px}.card.mini+.card:not(.mini){margin-top:20px}
+.mn-h:hover .ctx-t{border-color:#adb5bd}
+
+/* 2.20 */
+.prp{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:400;color:#868e96;margin-right:4px;cursor:default}
+.prp-b{display:inline-flex;gap:3px}
+.prp-b i{width:18px;height:6px;border-radius:2px;background:#dee2e6;transition:background-color .3s ease}
+.prp-b i.q{margin-left:5px;width:26px}.prp-b i.met{background:#0ca678}.prp-b i.review{background:#9775fa}.prp-b i.miss{background:#f76707}.prp-b i.opt{background:#dee2e6}
+.cb.rmw{overflow:hidden}
+.rm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:560px}
+.rm-l-p{padding:32px 40px 32px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.rm-h{display:flex;flex-direction:column;gap:4px;margin-bottom:4px}
+.rm-t{font-size:20px;line-height:28px;font-weight:500;color:#212529}
+.rm-d{font-size:13.5px;line-height:20px;color:#495057}
+.rm-box{background:#f1f3f5;border:1px solid #e9ecef;border-radius:10px;padding:6px}
+.rm-top{display:flex;align-items:center;gap:12px;background:#fff;border-radius:7px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.rm-av{width:36px;height:36px;border-radius:50%;background:#e3fafc;color:#0c8599;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex:none}
+.rm-av.sm{width:28px;height:28px;background:#f1f3f5;color:#495057}
+.rm-n{flex:1;min-width:0}
+.rm-nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rm-nm b{font-size:15px;line-height:22px;font-weight:500;color:#212529}
+.rm-s{font-size:13px;line-height:19px;color:#495057;margin-top:1px}
+.rm-tag{font-size:11.5px;line-height:18px;padding:0 7px;border-radius:4px;font-weight:500;white-space:nowrap}
+.rm-tag.ok{background:#e6fcf5;color:#0b7a55}.rm-tag.warn{background:#fff4e6;color:#d9480f}
+.rm-chg{flex:none}
+.rm-row{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-top:1px solid #e9ecef}
+.rm-row:first-of-type{border-top:0}
+.rm-top+.rm-row{border-top:0}
+.rm-ic{width:32px;height:32px;border-radius:50%;background:#e9ecef;color:#495057;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.rm-c{flex:1;min-width:0}
+.rm-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rm-l{font-size:12px;line-height:18px;color:#868e96}
+.rm-v{font-size:14px;line-height:20px;color:#343a40;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rm-v .pchip{height:20px;font-size:11px}
+.rm-l-p .callout{margin-top:0}
+.rm-cta{height:44px;border:0;border-radius:22px;background:#212529;color:#fff;font-size:14.5px;font-weight:500;cursor:pointer;transition:background-color .18s ease,transform .12s ease}
+.rm-cta:hover{background:#343a40}.rm-cta:active{transform:scale(.99)}
+.rm-ok{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:22px;background:#e6fcf5;color:#0b7a55;font-size:14px}
+.rm-ok span{flex:1}.rm-ok .link{color:#0b7a55}
+.rm-or{display:flex;align-items:center;gap:14px;font-size:12px;color:#868e96;margin:4px 0}
+.rm-or:before,.rm-or:after{content:'';flex:1;height:1px;background:#e9ecef}
+.rm-l2{font-size:13px;color:#495057;margin-bottom:-8px}
+.rm-sw{position:relative}
+.rm-in{width:100%!important;height:40px}
+.rm-in input{width:100%}
+.rm-dd{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid var(--g1);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 16px 24px -6px rgba(0,0,0,.12);padding:4px;max-height:300px;overflow:auto}
+.rm-dd.enter{animation:ghIn .2s cubic-bezier(.22,1,.36,1) both}.rm-dd.leave{animation:ghOut .12s ease-in both}
+.rm-di{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;background:none;border-radius:6px;text-align:left;cursor:pointer}
+.rm-di:hover{background:#f8f9fa}
+.rm-dm{display:flex;flex-direction:column;min-width:0}
+.rm-dn{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#343a40}
+.rm-ds{font-size:12px;color:#868e96;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-de{padding:12px;font-size:13px;color:#868e96}
+.rm-new{font-size:13px;color:#495057;margin-top:-6px}
+.rm-new .link.sm{text-decoration:underline;text-underline-offset:2px}
+.rm-l-p .rt-f{margin-top:4px}
+.rm-r-p{background:#f1f3f5;position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;border-left:1px solid #e9ecef}
+.rm-stage{flex:1;width:100%;display:flex;align-items:flex-start;justify-content:center;padding:40px 24px 88px;overflow:hidden}
+.rm-sheet{transition:transform .25s cubic-bezier(.22,1,.36,1);transform-origin:top center;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px -8px rgba(0,0,0,.12);border-radius:6px;background:#fff}
+.rm-sheet .fsheet{margin:0}
+.rm-pc{width:360px;margin:0}
+.rm-tb{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px;background:#fff;border:1px solid #e9ecef;border-radius:24px;padding:5px 8px;box-shadow:0 4px 16px -4px rgba(0,0,0,.12)}
+.rm-tb .ib{width:30px;height:30px;border:0;background:none;border-radius:15px;display:inline-flex;align-items:center;justify-content:center;color:#495057;cursor:pointer}
+.rm-tb .ib:hover{background:#f1f3f5;color:#212529}
+.rm-tbd{width:1px;height:18px;background:#e9ecef;margin:0 6px}
+.rm-fn{font-size:13px;color:#343a40;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+/* 2.21 */
+.card.prc{background:#fff;border:1px solid var(--g1);padding-top:0}
+.card.prc .ch.pr-h{height:auto;background:#fff;border-bottom:0;padding:20px 24px 18px!important;margin:0;align-items:flex-start;border-radius:8px 8px 0 0}
+.card.prc .ch.pr-h .ich{display:none}
+.pr-hc{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pr-t{display:flex;align-items:center;gap:8px;font-size:18px;line-height:26px;font-weight:600;color:#212529}
+.pr-t>span:first-child{display:inline-flex}
+.pr-s{font-size:13px;line-height:20px;font-weight:400;color:#343a40}
+.pr-s .m{color:#868e96}
+.pr-bars{display:flex;gap:2px;margin-top:10px}
+.pr-bars i{flex:1;height:4px;border-radius:1px;background:#e9ecef;transition:background-color .3s ease}
+
+.pr-bars i.met{background:#0ca678}.pr-bars i.review{background:#96f2d7}.pr-bars i.miss{background:#dee2e6}.pr-bars i.opt{background:#f1f3f5}
+.card.prc .lk-bar{border-top:1px solid var(--g1)}
+.card.prc .cb{border:0}
+/* full-bleed Submission Routing band */
+.card.rmband{--gl:44px;--gr:44px;margin:8px calc(-1 * var(--gr)) -140px calc(-1 * var(--gl));border-radius:0;background:#fff;border-top:1px solid var(--g1);padding-top:0;min-height:calc(100vh - 120px)}
+.card.rmband .ch{background:#fff;border-bottom:1px solid var(--g1);padding:18px calc(var(--gr) + 16px) 16px calc(var(--gl) + 16px)!important;margin:0;height:auto;border-radius:0}
+.card.rmband .cb{border:0;border-radius:0;padding:0}
+.card.rmband .rm{grid-template-columns:calc(var(--gl) + (100% - var(--gl) - var(--gr))/2) 1fr;min-height:calc(100vh - 180px)}
+.card.rmband .rm-l-p{padding:32px 40px 48px calc(var(--gl) + 40px)}
+.card.rmband .rm-r-p{border-radius:0}
+.rm-cta{width:100%;height:40px!important;font-size:14px;font-weight:500;border-radius:5px!important}
+.rm-ok{border-radius:5px!important;height:40px}
+.rm-tb{border-radius:8px!important}
+.rm-tb .ib{border-radius:5px!important}
+.rm-stage.ctr{align-items:center;padding:40px var(--gr,44px) 40px 24px}
+.pp{width:100%;max-width:440px;background:#fff;border:1px solid #e9ecef;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -10px rgba(0,0,0,.12);padding:16px 18px}
+.pp-h{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid #f1f3f5}
+.pp-ic{width:36px;height:36px;border-radius:50%;background:#e7f5ff;color:#1c7ed6;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pp-hm{flex:1;min-width:0;display:flex;flex-direction:column}
+.pp-hm b{font-size:14.5px;font-weight:500;color:#212529}
+.pp-hm span{font-size:12px;color:#868e96}
+.pp-sec{font-size:11.5px;font-weight:500;color:#868e96;margin:14px 0 4px}
+.pp-rows{display:flex;flex-direction:column}
+.pp-r{display:flex;align-items:center;gap:10px;min-height:30px;font-size:13px;border-radius:4px;padding:0 4px;margin:0 -4px}
+.pp-r:hover{background:#f8f9fa}
+.pp-l{width:132px;flex:none;color:#868e96}
+.pp-v{flex:1;min-width:0;color:#343a40}
+.pp-doc{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#343a40}
+.pp-doc span{display:inline-flex;align-items:center;gap:6px}
+.pp-doc .btn,.pp-h .btn{height:28px;padding:0 10px;font-size:13px;gap:6px}
+.pp-ref{display:flex;flex-direction:column;gap:4px}
+.pp-ref .inp{height:32px}
+.pp-ref .m{font-size:12px;color:#868e96}
+.pp-f{border-top:1px solid #f1f3f5;margin-top:14px;padding-top:10px}
+
+/* 2.22 */
+.card.rmband .ch .ich{display:none}
+.rm-steps{display:flex;align-items:center;gap:8px;font-size:12px;color:#868e96;margin-bottom:8px}
+.rm-steps span{display:inline-flex;align-items:center;gap:4px}
+.rm-steps .done{color:#0b7a55}.rm-steps .on{color:#212529;font-weight:500}
+.rm-steps i{width:16px;height:1px;background:#dee2e6}
+.rm-top .rm-l{margin-bottom:1px}
+.ms-w{position:relative;margin-top:6px}
+.ms-b{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--g2);border-radius:5px;background:#fff;text-align:left;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease}
+.ms-b:hover,.ms-b.on{border-color:#adb5bd}
+.ms-b.on{box-shadow:0 0 0 3px rgba(34,139,230,.12)}
+.ms-b>svg{color:#868e96;flex:none}
+.ms-ic{width:32px;height:32px;border-radius:50%;background:#f1f3f5;color:#495057;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ms-m{flex:1;min-width:0;display:flex;flex-direction:column}
+.ms-l{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;font-weight:500;color:#212529}
+.ms-d{font-size:12.5px;line-height:18px;color:#868e96;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-dd{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid var(--g1);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 16px 24px -6px rgba(0,0,0,.12);padding:4px}
+.ms-dd.enter{animation:ghIn .2s cubic-bezier(.22,1,.36,1) both}.ms-dd.leave{animation:ghOut .12s ease-in both}
+.ms-i{width:100%;display:flex;align-items:center;gap:12px;padding:8px 10px;border:0;background:none;border-radius:6px;text-align:left;cursor:pointer}
+.ms-i:hover{background:#f8f9fa}.ms-i.on{background:#f1f3f5}
+.ms-ck{color:#212529;display:inline-flex}
+.ms-note{display:flex;align-items:center;gap:6px;font-size:12px;color:#868e96;margin-top:8px}
+.ms-man{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ms-iss{display:flex;align-items:center;gap:6px;font-size:13px;color:#d9480f}
+.ms-act{display:flex;gap:8px}
+.ms-act .rm-cta{flex:1}
+.ms-act>.btn:first-child{height:40px}
+.card.rspost,.card.rspost .cb{background:#f8f9fa!important}
+.main.ro .card.rmband{--gl:20px;--gr:32px}
+.rs{max-width:560px;margin:0 auto;padding:56px 24px 80px;display:flex;flex-direction:column;gap:6px}
+.rs-t{font-size:26px;line-height:34px;font-weight:500;color:#212529;letter-spacing:-.01em}
+.rs-d{font-size:15px;line-height:22px;color:#495057;margin-bottom:22px}
+.rs-card{background:#fff;border:1px solid #e9ecef;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.rs-card.err{border-color:#ffc9c9}
+.rs-top{padding:22px 24px}
+.rs-lb{font-size:13px;color:#868e96}.rs-lb b{color:#343a40;font-weight:500}
+.rs-big{display:flex;align-items:center;justify-content:space-between;font-size:28px;line-height:36px;font-weight:500;color:#212529;margin:8px 0 6px;letter-spacing:-.01em}
+.rs-big .iconbtn{width:32px;height:32px;color:#495057}
+.rs-meta{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px;color:#868e96}.rs-meta i{font-style:normal;color:#ced4da}
+.rs-bot{background:#f8f9fa;border-top:1px solid #e9ecef;padding:18px 24px 16px}
+.rs-bh{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#343a40}
+.rs-card.err .rs-bh{color:#c92a2a}
+.rs-bt{font-size:13px;line-height:19px;color:#495057;margin-top:6px}
+.rs-bot .inp{height:36px!important;background:#fff!important;border:1px solid var(--g2)!important;border-radius:5px!important;padding:0 12px!important;pointer-events:auto!important;width:100%}
+.rs-send{margin-top:10px;display:inline-flex;align-items:center;gap:6px;color:#343a40!important}
+.rs-act{display:flex;gap:8px;margin-top:22px}
+.rs-act .btn{height:40px;padding:0 18px}
+.sp-list{display:flex;flex-direction:column;gap:14px}
+.sp-i{display:flex;gap:12px;align-items:flex-start}
+.sp-ic{width:16px;height:16px;display:inline-flex;margin-top:2px;flex:none}
+.sp-i.done .sp-ic{color:#0ca678}.sp-i.err .sp-ic{color:#e03131}.sp-i.todo .sp-ic{color:#ced4da}
+.sp-m{display:flex;flex-direction:column}
+.sp-t{font-size:14px;line-height:20px;color:#343a40}.sp-i.todo .sp-t{color:#adb5bd}.sp-i.err .sp-t{color:#c92a2a}
+.sp-d{font-size:12.5px;color:#868e96}
+.step-cta{padding:2px 0 6px 28px}
+.step-cta .btn{height:26px;font-size:12.5px;gap:4px;padding:0 8px 0 10px}
+
+.pp-lk{display:inline-flex;align-items:center;gap:5px;font-size:14.5px;font-weight:500;color:#212529;cursor:pointer;width:fit-content;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:color .15s ease,text-decoration-color .15s ease}
+.pp-lk svg{color:#868e96}
+.pp-lk:hover{color:#1c7ed6;text-decoration-color:currentColor}.pp-lk:hover svg{color:currentColor}
+.pp-mode{font-size:12px;color:#868e96;width:fit-content;cursor:help}
+.rs-top{position:relative}
+.rs-dl{position:absolute;top:16px;right:16px;width:32px!important;height:32px!important;color:#495057}
 </style>
 </head>
 <body>
@@ -1479,7 +1756,7 @@ const lc=s=>s.toLowerCase().replace(" pcp"," PCP");
 /* ---------- Render: header ---------- */
 const tag=(t,c='')=>`<span class="tg ${c}">${t}</span>`;
 function voiceTag(){const v=VOICE_BLOCKED[S.vc.callab];return v?`<span class="vtag" data-a="panel" data-v="status" data-tip="Voice AI can’t call on this case">${ic('phoneOff',13)} Voice AI · ${v}</span>`:''}
-function topbar(){
+function topbar0(){
  return `<div class="top">
   <div class="crumb"><a data-a="nav" data-v="Cases">Cases ${ic('chevR',16)}</a><b>${SC().p.name}</b>
    <button class="iconbtn" data-a="copyLink" data-tip="Copy case link">${ic('link',16)}</button>
@@ -1522,7 +1799,7 @@ function left(){
  const steps=[
   {id:'cc',n:'Case creation',st:'done',c:T.scn==='nw'?'Epic + CarePort':'Epic'},
   {id:'det',n:'Details',st:det,c:`${tasks.length} tasks`},
-  {id:'sub',n:'Submission',st:sub,c:p==='ingesting'?'':routeInfo().m},
+  {id:'sub',n:'Submission',st:S.submitting?'active':S.subErr?'block':sub,c:S.submitting?'Submitting…':S.subErr?'Didn’t go through':p==='ingesting'?'':S.rmManual?'Manual entry':routeInfo().m},
   {id:'stc',n:'Status check',st:stc,c:p==='submitted'?(S.calls.filter(c=>c.kind==='voice').length?`${S.calls.filter(c=>c.kind==='voice').length} call(s)`:'Scheduled'):''},
   {id:'po',n:'Payer outcome',st:po,c:p==='approved'?'Approved':p==='denied'?'Denied':''},
  ];
@@ -1537,6 +1814,8 @@ function left(){
   steps.forEach(s=>{
    const dim=s.st==='next'||s.st==='future',click=s.id==='det'&&det!=='active';
    h+=`<div class="step ${dim?'dim':''} ${click?'click':''} ${s.id==='cc'&&p==='ingesting'?'sel':''}" ${click?'data-a="toggle" data-v="detailsOpen"':''} ${s.id==='stc'&&isPost()?'data-a="panel" data-v="status" style="cursor:pointer"':''}>${SI[s.st].replace('<span ',`<span data-e="s-${s.id}-${s.st}" `)}<span>${s.n}</span><span class="cnt">${s.c}</span></div>`;
+   if(s.id==='sub'&&p==='submitted'&&!S.filed&&!S.resolution)h+=`<div class="step-cta" data-e="stcta"><button class="btn xs" data-a="toStatus">Continue to Status Check ${ic('chevR',14)}</button></div>`;
+   if(s.id==='sub'&&S.subErr)h+=`<div class="step-cta" data-e="sterr"><button class="btn xs" data-a="subRetry">${ic('reload',12)} Retry submission</button></div>`;
    if(s.id==='det'&&S.detailsOpen){
     h+=`<div class="tasks">`;
     tasks.forEach((t,i)=>{
@@ -2855,7 +3134,7 @@ function ROUTES(){
 }
 const rk=()=>T.scn==='nw'?RT().nw:(T.route==='portalfax'?'pcp':T.route);
 const mIdx=k=>k==='pcp'?(S.st.faxFixed?0:1):0;
-const rMode=(k,i)=>RT().mode[k+i]||'Auto';
+const rMode=(k,i)=>ROUTES()[k]?.methods[i]?.kind==='Fax'?'Auto':(RT().mode[k+i]||'Auto');
 function routeInfo(){
  const k=rk(),o=ROUTES()[k],i=mIdx(k),me=o.methods[i];
  return {k:T.scn==='st'&&T.route==='portalfax'?'portalfax':k,m:o.label,r:o.to[RT().to[k]||0].split(' · ')[0],d:me.v,fax:me.kind==='Fax',auto:rMode(k,i)==='Auto',warn:T.scn==='st'&&T.route==='portalfax',icon:o.icon};
@@ -3303,7 +3582,7 @@ function readinessTiles5(){
  const t1=tile('goto','auth','Authorization History',S.authLoading?'Checking…':'None',100);
  const t2=T.readiness?tile(n||all.length?'issToggle':'openPop',n||all.length?'':'submit','Ready to Submit',n?`${n} Issue${n>1?'s':''} <span class="tchev">${ic(S.issOpen?'chevU':'chevD',14)}</span>`:(all.length?`Ready <span class="tchev">${ic(S.issOpen?'chevU':'chevD',14)}</span>`:'Ready'),n?Math.round((1-n/(mx+1))*100):100,n?'var(--g7)':'',S.issOpen?'isopen':''):'';
  const ORG='#f76707';
- const t3=r.fax?tile('goto','sub','Fax Submission',`${esc(r.d)} (${r.auto?'Auto':'Manual'})`,100,routeWarn?ORG:''):tile('goto','sub','Portal Integration',`${esc(T.scn==='nw'?'Aetna portal':r.d)} (${r.auto?'Auto':'Manual'})`,100,routeWarn?ORG:'');
+ const t3=r.fax?tile('goto','sub','Automated Fax',esc(r.d),100,routeWarn?ORG:''):tile('goto','sub',r.auto?'Automated Portal':'External Portal',r.auto?esc(T.scn==='nw'?'Aetna portal':r.d):'Manual',100,routeWarn?ORG:'');
  const tl=[t1,t2,t3].filter(Boolean).map((x,i)=>x.replace('<i style=',`<i data-bar="t${i}" style=`));
  return `<div class="tiles" style="grid-template-columns:${tl.map(()=>'1fr').join(' 1px ')}">${tl.join('<div class="tdiv"></div>')}</div>`;
 }
@@ -3348,6 +3627,8 @@ function proto(){
    ${T.scn==='st'?`<div class="prow"><span class="plab">Plan</span>${seg('plan',T.plan,[['HMO','HMO'],['PPO','PPO']])}</div>
    <div class="prow"><span class="plab">Routing</span>${sel('T.route',[['pcp','Fax to PCP'],['payer','Fax to payer'],['portal','Portal'],['portalfax','Portal shown, routes by fax']],T.route)}</div>`:''}
    <div class="prow"><span class="plab">Readiness checks</span>${seg('readiness',T.readiness?'on':'off',[['on','On'],['off','Off']])}</div>
+   <div class="prow"><span class="plab">Epic documents</span>${seg('docsMode',T.docsMode||'ok',[['ok','All found'],['unread','One can’t be read'],['none','None found']])}</div>
+   <div class="prow"><span class="plab">Submission</span>${seg('subFail',T.subFail||'ok',[['ok','Succeeds'],['fail','Fails once']])}</div>
    <div class="prow"><span class="plab">Voice AI</span>${sel('vc.callab',Object.entries(CALLAB),S.vc.callab)}</div>
   </div>`:''}`);
 }
@@ -3380,7 +3661,7 @@ A.showIssues=()=>{S.pop=null;S.issOpen=true;S.issPin=true;const m=document.query
 
 /* 2 — Context sections (referral comments / case history) set apart from the PA details */
 const CTX=['cp','hist'];
-function secCard(s,i){
+function secCard0(s,i){
  const loaded=S.ingestStep>i,loading=S.phase==='ingesting'&&S.ingestStep===i,fl=loaded&&secFlag(s.id),ctx=CTX.includes(s.id);
  const hico=!loaded?`${lgLoad()}`:ctx?`<span style="color:var(--g7);display:inline-flex">${ic(s.id==='cp'?'notes':'clock',16)}</span>`:fl?`<span class="o">${ic('flag',16)}</span>`:`<span class="g">${ic('circleCheck',16)}</span>`;
  const flush=s.id==='att'&&loaded;
@@ -3550,7 +3831,7 @@ function dropzoneC(){
   <div class="dzc-t"><div class="dz-t">${S.dzOver?'Drop to add to this patient':'Click to upload or drop files'}</div><div class="dz-d">PDF, DOC/DOCX, XLSX, CSV, PNG, or JPG · up to 25 MB</div></div>
   <div class="dzc-a"><button class="link sm dz-s" data-a="dzSample">Add sample</button><span class="dz-b">${ic('upload',14)} Browse files</span></div></div>`;
 }
-function docsPanel(){
+function docsPanel8(){
  S.files.forEach(f=>{if(f.src==='Manual Upload'&&!f.cat)f.cat='Uploaded';if(f.sel&&!f.att&&!f._ds){f._ds=1;dsel().add(f.no)}});
  let h=docsPanel4();const q=uploadQueue();
  if(q)h=h.replace(q,'');
@@ -3706,6 +3987,633 @@ function progBar(){
  return `<div class="pbar" data-e="pbar" data-a="toggle" data-v="progOpen"><div class="pbar-t"><span>${label}</span><span class="m">${pct}%</span></div><div class="pbar-tr"><i style="width:${pct}%;background:${col}"></i></div></div>`;
 }
 
+
+/* ================= 2.16: patient card fields, document states, rule trees, Epic index, questionnaire ================= */
+P.file0='<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>';
+/* --- Patient card: Assigned to · Auth for · Service date or Created date --- */
+const ASSIGNEE={nw:'Dana Reyes',st:null};
+const HAS_APPT={nw:false,st:true};
+function ptCard(){
+ const P=SC().p,pay=PAYER(),parts=P.name.split(' '),fn=parts[0],ln=parts.slice(1).join(' ');
+ const f=(l,v,cls='',tip='')=>{const plain=String(v).replace(/<[^>]+>/g,'').trim();return `<div class="${cls}"><div class="lbl"${tip?` data-tip="${esc(tip)}"`:''}>${l}</div><div class="val pv"><span>${v}</span>${cls.includes('nocpy')?'':`<button class="cpy" data-a="copyVal" data-v="${esc(plain)}" data-tip="Copy ${esc(l.toLowerCase())}">${ic('copy2',14)}</button>`}</div></div>`};
+ const created=T.scn==='nw'?'11/16/2026':'11/03/2026';
+ const who=S.assigned?'Christine (you)':ASSIGNEE[T.scn];
+ const dateF=HAS_APPT[T.scn]?f('Service date',SC().svcDate,'','Appointment date for this visit'):f('Service date','<span class="m">—</span>','nocpy','No appointment on this case yet');
+ const more=S.addl?`<div class="pt-more" data-x="ptmore">${f('Age · Sex',`${P.age} · ${P.sex}`)}${f('Phone',P.phone)}${f('Address',P.addr,'span2')}${f('State',P.state)}${f('Source',P.ref)}${f('Voice AI',CALLAB[S.vc.callab]||'Callable')}${!HAS_APPT[T.scn]?f(SC().dateLbl||'Planned date',SC().svcDate):''}${S.authNo?f('Authorization #',S.authNo):''}</div>`:'';
+ return `<div class="pt pt2">${who?f('Assigned to',who):f('Assigned to','<span class="m">Unassigned</span>','nocpy')}${f('Created date',created)}${f('First name',fn)}${f('Last name',ln)}${f('DOB',P.dob)}${f('MRN',P.mrn)}${f('Auth for',SC().authFor)}${dateF}${f('Insurance plan',`${pay.name.replace(/ \((HMO|PPO)\)$/,'')} · ${pay.type}`)}${f('Member ID',esc(S.memberId))}
+  <div class="pt-tog"><button class="link sm pt-tb" data-a="toggle" data-v="addl"><span class="m" style="display:inline-flex">${ic(S.addl?'chevU':'chevD',16)}</span>${S.addl?'Show less details':'Additional details'}</button>${more}</div></div>`;
+}
+
+/* --- Prototype control: how Epic behaves --- */
+T.docsMode=T.docsMode||'ok';
+A.docsMode=v=>{if(T.docsMode===v)return 'skip';T.docsMode=v;S.miss={};syncDocs();toast(v==='ok'?'Epic: documents found':v==='unread'?'Epic: one document can’t be read':'Epic: no documents found','docs')};
+const UNREAD={nw:{n:'Fax scan 11-16 — 2 pages.pdf',src:'Fax inbox',cat:'Unclassified',d:'Nov 16, 2026 at 11:47 AM',s:'160 KB',t:'pdf',why:'The scan is too faint to read, so we couldn’t tell what it is or which rules it covers. Open it to check.'},
+ st:{n:'Fax scan 11-05 — Bay Cardiology.pdf',src:'Fax inbox',cat:'Unclassified',d:'Nov 5, 2026 at 4:12 PM',s:'240 KB',t:'pdf',why:'The pages are rotated and handwritten, so we couldn’t read them. Open it to check.'}};
+function syncDocs(){
+ const want=T.docsMode==='unread'&&S.phase!=='ingesting',f=S.files.find(x=>x.ux);
+ if(want&&!f){const no=Math.max(...S.files.map(z=>z.no))+1;S.files.push({...UNREAD[T.scn],no,att:true,sel:true,auto:1,unread:1,ux:1})}
+ if(!want&&f&&S.phase!=='ingesting'&&T.docsMode!=='unread')S.files.splice(S.files.indexOf(f),1);
+}
+A.docKeep=v=>{const f=S.files.find(x=>x.no==v);if(!f)return;f.unread=0;f.rev='ok';f.kept=1;
+ ev({icon:'circleCheck',title:`Kept <b>${esc(f.n)}</b> after manual review`,meta:'<span>Not used for any rule · still sent with the case</span>'});toast(`Kept ${f.n}`,'circleCheck')};
+
+/* --- Last checked + fetch misses --- */
+A.fetchDocs=()=>{if(S.fetching)return 'skip';S.fetching=true;
+ later(1500,()=>{S.fetching=false;const prev=S.docsAt||'9:14am';S.docsAt=nowT();
+  ev({icon:'refresh',by:'Documentation Agent',title:'Checked Epic for new documents',meta:`<span>No new documents since ${prev}</span>`});toast('Up to date with Epic','refresh')})};
+const fetchBusy=()=>!!(S.fetchReq||S.nw?.checking);
+{const _rf=A.reqFetch;A.reqFetch=v=>{const r=reqs().find(x=>x.id===v);if(!r||fetchBusy())return 'skip';if(S.miss)delete S.miss[v];
+ const miss=()=>{(S.miss||(S.miss={}))[v]=nowT();S.docsAt=nowT();ev({icon:'search',by:'Documentation Agent',title:`Searched Epic for <b>${esc(r.label)}</b> — nothing found`,meta:'<span>We’ll check again when new documents arrive</span>'})};
+ if(T.docsMode==='none'){if(r.epic&&T.scn==='nw')S.nw.checking=true;else S.fetchReq=v;
+  later(1300,()=>{S.nw.checking=false;S.fetchReq=null;miss();toast(`No ${r.label.split(' (')[0]} found in Epic`,'alert')});return}
+ const st=reqState(r);if(!st.cand&&!(r.epic&&T.scn==='nw'))later(1310,miss);else later(1810,()=>{S.docsAt=nowT()});
+ return _rf(v)}}
+
+/* --- Rule trees: show the most specific passing condition or the highest failing one --- */
+{const set=(k,id,tree)=>{const r=MNBY[k].find(x=>x.id===id);if(r)r.tree=tree};
+ set('nw','n1',{op:'any',c:[{t:'PT ordered 5+ days a week',cats:['PT eval']},{t:'OT ordered 5+ days a week',cats:['OT eval']},{t:'Daily skilled nursing (wound care, IV meds)',cats:['Nursing note']}]});
+ set('nw','n2',{op:'all',c:[{t:'PT evaluation on file',cats:['PT eval']},{t:'Needs moderate assist or more for transfers',cats:['PT eval']},{t:'Decline from prior level of function',cats:['H&P']}]});
+ set('st','m4',{op:'all',c:[{t:'Lipid results from the last 12 months',cats:['Prior labs']},{t:'Last LDL above goal',cats:['Prior labs']}]});}
+const condOk=c=>S.files.some(f=>f.att&&!f.unread&&f.rev!=='pending'&&c.cats.includes(f.cat));
+A.treeT=id=>{S.treeOpen=S.treeOpen||{};S.treeOpen[id]=!S.treeOpen[id]};
+function lkRow(r){
+ const st=ruleSt(r),fs=ruleFiles(r).filter(f=>!f.unread),locked=attLocked(),sel=S.lnk;
+ const lit=sel==='r:'+r.id||(sel&&sel.startsWith('f:')&&fs.some(f=>'f:'+f.no===sel));
+ const badges=fs.map(f=>`<button class="prb ${f.rev==='pending'?'out':''}" data-a="preview" data-v="${f.no}" data-tip="${esc(f.n)}">${f.no}</button>`).join('');
+ const fid=r.g==='req'?r.id:r.fetch,fr=fid&&reqs().find(x=>x.id===fid),miss=fr&&S.miss&&S.miss[fr.id];
+ let act='',sub='';
+ if(st==='missing'&&!locked&&fr){const busy=(fr.epic&&S.nw?.checking)||S.fetchReq===fr.id,other=fetchBusy()&&!busy;act=`<button class="btn xs ${miss&&!busy?'err':''}" data-a="reqFetch" data-v="${fr.id}" data-tip="${other?'Wait for the current fetch to finish':'Asks automation to search Epic again and attach the document if it’s now available'}" ${busy||other?'disabled':''}>${busy?spin(12)+' Fetching…':miss?ic('reload',12)+' Retry':'Fetch Now'}</button>`}
+ if(st==='review'&&!locked){const f=fs.find(x=>x.rev==='pending');if(f)act=prReviewBtns(f)}
+ const tag=st==='missing'&&!isPost()?`<span class="lk-req ${r.opt?'opt':''}">${r.opt?'Optional':'Required'}</span>`:'';
+ if(r.tree&&st!=='review'){const cs=r.tree.c.map(c=>({...c,ok:condOk(c)})),pick=st==='met'?cs.find(c=>c.ok):cs.find(c=>!c.ok),open=S.treeOpen&&S.treeOpen[r.id];
+  sub+=`<span class="lk-tr ${st==='met'?'ok':'no'}">${pick?`${st==='met'?'Met by':'Missing'}: ${esc(pick.t)}`:''}<button class="lk-tt" data-a="treeT" data-v="${r.id}">${open?'Hide':'View all'} ${cs.length} conditions</button></span>`;
+  if(open)sub+=`<span class="lk-tree" data-e="tree-${r.id}"><span class="lk-op">${r.tree.op==='any'?'Any one of':'All of'}</span>${cs.map(c=>`<span class="lk-tc ${c.ok?'ok':''}">${ic(c.ok?'check':'x',12)}${esc(c.t)}</span>`).join('')}</span>`;}
+ if(miss&&st==='missing'&&!(S.fetchReq===fr.id||(fr.epic&&S.nw?.checking)))sub+=`<span class="lk-err" data-e="lkerr-${r.id}-${miss}">${ic('alertCircle',12)}No document found in Epic · last tried ${miss}</span>`;
+ return `<div class="lk-row ${lit?'lit':''}" data-a="lnk" data-v="r:${r.id}" data-e="lkr-${r.id}-${st}">${lkIcon(st,r.opt,st==='missing'?(r.why||(r.opt?'Optional — not attached yet':'No attached document covers this yet')):'')}<span class="lk-lab">${esc(r.label)}${badges}${tag}${sub}</span>${act}</div>`;
+}
+
+/* --- Clinical questionnaire (Figma 118-35925) --- */
+const CQ={
+ nw:[{id:'q1',type:'sel',t:'What is the main reason for the SNF admission?',opts:['Rehab after hip fracture surgery','Stroke rehab','Wound care','Other'],ans:0,cats:['H&P']},
+  {id:'q2',type:'yn',t:'Does the patient need skilled therapy at least 5 days a week?',ans:0,cats:['OT eval','PT eval']},
+  {id:'q3',type:'sel',t:'How much help does the patient need with transfers?',opts:['Independent','Minimal assist','Moderate assist','Maximal assist'],ans:2,cats:['PT eval'],fetch:'pt'},
+  {id:'q4',type:'yn',t:'Is the patient medically stable to move to a SNF?',ans:0,cats:['Progress notes']},
+  {id:'q5',type:'yn',t:'Can the patient’s needs be met with home health instead?',ans:1,cats:['Discharge plan']}],
+ st:[{id:'s1',type:'sel',t:'What is the main reason for the follow-up visit?',opts:['Hyperlipidemia monitoring','Chest pain','Arrhythmia','Other'],ans:0,cats:['Visit note']},
+  {id:'s2',type:'yn',t:'Has the patient had lipid labs in the last 12 months?',ans:0,cats:['Prior labs'],fetch:'pl'},
+  {id:'s3',type:'yn',t:'Were the labs ordered by the treating provider?',ans:0,cats:['Lab order']},
+  {id:'s4',type:'yn',t:'Is there a referral from the assigned PCP?',ans:0,cats:['Referral'],hmo:1}]};
+const cqList=()=>CQ[T.scn].filter(q=>!(q.hmo&&T.plan==='PPO'));
+const qFiles=q=>S.files.filter(f=>f.att&&!f.unread&&q.cats.includes(f.cat));
+function qState(q){const fs=qFiles(q),man=S.qa&&S.qa[q.id];if(man!==undefined)return{ans:man,by:'you',fs};if(fs.length)return{ans:q.ans,by:fs.every(f=>f.rev==='pending')?'review':'doc',fs};return{ans:null,by:null,fs}}
+const cqOpen=()=>cqList().filter(q=>qState(q).ans===null).length;
+function cqView(){
+ const L=cqList(),un=cqOpen(),locked=attLocked();
+ let h=un&&!isPost()?`<div class="lk-sum">${un} question${un>1?'s are':' is'} unanswered because no attached document supports ${un>1?'them':'it'}. Attach a document or answer it yourself.</div>`:'';
+ h+=L.map((q,i)=>{const s=qState(q),lit=S.lnk==='q:'+q.id,docAns=s.by==='doc'||s.by==='review';
+  const cnt=s.fs.length&&docAns?`<span class="cq-n ${s.by==='review'?'out':''}" data-a="lnk" data-v="q:${q.id}" data-tip="Backed by ${s.fs.map(f=>esc(f.n)).join(', ')}">${s.fs.length}</span>`:'';
+  const body=q.type==='sel'
+   ?`<div class="cq-sel"><span class="cq-sw"><select data-qa="${q.id}" ${locked?'disabled':''}>${s.ans===null?'<option value="" selected disabled>Select an answer</option>':''}${q.opts.map((o,k)=>`<option value="${k}" ${s.ans===k?'selected':''}>${esc(o)}</option>`).join('')}</select>${cnt}</span>${s.fs.length?`<button class="btn xs" data-a="preview" data-v="${s.fs[0].no}">Review</button>`:''}</div>`
+   :`<div class="cq-box">${['Yes','No'].map((o,k)=>`<button class="cq-opt ${s.ans===k?'on':''}" data-a="cqAns" data-v="${q.id}:${k}" ${locked?'disabled':''}><span class="cq-r"></span>${o}${s.ans===k?cnt:''}</button>`).join('')}</div>`;
+  const fr=q.fetch&&reqs().find(x=>x.id===q.fetch),busy=fr&&((fr.epic&&S.nw?.checking)||S.fetchReq===fr.id),other=fr&&fetchBusy()&&!busy,miss=fr&&S.miss&&S.miss[fr.id];
+  let line='';
+  if(s.ans===null)line=`<div class="cq-st no">${ic('alertCircle',14)}<span class="cq-tx">Unanswered — no attached document supports this.${miss?` <span class="m">Epic last searched ${miss}.</span>`:''} ${fr&&!locked?`<button class="link sm" data-a="reqFetch" data-v="${fr.id}" ${busy||other?'disabled':''}>${busy?'Fetching…':miss?'Retry':'Fetch from Epic'}</button>`:''}</span></div>`;
+  else if(s.by==='you')line=`<div class="cq-st">Answered by you${s.fs.length&&!locked?` · <button class="link sm" data-a="cqReset" data-v="${q.id}">Use the document’s answer</button>`:''}</div>`;
+  else if(s.by==='review')line=`<div class="cq-st rev">From a document that needs review</div>`;
+  return `<div class="cq ${lit?'lit':''} ${s.ans===null?'un':''}" data-e="cq-${q.id}"><div class="cq-q"><span class="cq-i">${i+1}.</span><span>${esc(q.t)}</span></div>${body}${line}</div>`}).join('');
+ return h;
+}
+A.cqAns=v=>{const [id,k]=v.split(':');(S.qa||(S.qa={}))[id]=+k;const q=cqList().find(x=>x.id===id);
+ if(q&&!qFiles(q).length)ev({icon:'check',title:'Answered a clinical question',meta:`<span>${esc(q.t)} · ${+k===0?'Yes':'No'}</span>`})};
+A.cqReset=id=>{if(S.qa)delete S.qa[id]};
+A.prTab=v=>{S.prTab=v;S.lnk=null};
+document.addEventListener('change',e=>{const id=e.target.dataset?.qa;if(!id)return;(S.qa||(S.qa={}))[id]=+e.target.value;render()});
+
+/* --- Right pane: document cards with stored-state, review, unreadable --- */
+function litSet(){const sel=S.lnk;if(!sel)return null;
+ if(sel.startsWith('r:')){const r=allRules().find(x=>'r:'+x.id===sel);return r?new Set(ruleFiles(r).map(f=>f.no)):null}
+ if(sel.startsWith('q:')){const q=cqList().find(x=>'q:'+x.id===sel);return q?new Set(qFiles(q).map(f=>f.no)):null}
+ return null}
+function lkRight(){
+ const fs=S.files.filter(f=>f.att),sel=S.lnk,L=litSet(),locked=attLocked();
+ const card=f=>{const rs=f.unread?[]:fileRules(f.no),qs=f.unread?[]:cqList().filter(q=>qFiles(q).some(x=>x.no===f.no)),n=lkPages(f),lit=L&&L.has(f.no);
+  const isAuto=f.auto||(!f.user&&f.src!=='Manual Upload');
+  const tag=f.unread?`<span class="lkt warn" data-tip="${esc(f.why)}">${ic('alertCircle',12)} Can’t evaluate</span>`:f.rev==='pending'?'<span class="lkt rev">Needs review</span>':f.kept?'<span class="lkt user">Reviewed</span>':`<span class="lkt ${isAuto?'auto':'user'}">${isAuto?'Auto Attached':'User Upload'}</span>`;
+  const use=f.unread?'<span class="none">Not evaluated</span>':rs.length?`<span>${rs.length} rule${rs.length>1?'s':''}</span>`:qs.length?`<span>${qs.length} answer${qs.length>1?'s':''}</span>`:'<span class="none">Not used</span>';
+  const eye=`<button class="ib" data-a="preview" data-v="${f.no}" data-tip="Preview">${ic('eye',15)}</button>`;
+  const acts=locked?`<span class="lkc-act">${eye}</span>`
+   :f.unread?`<span class="lkc-act on">${eye}<button class="btn xs" data-a="docDetach" data-v="${f.no}">Detach</button><button class="btn xs" data-a="docKeep" data-v="${f.no}">Keep</button></span>`
+   :f.rev==='pending'?`<span class="lkc-act on">${eye}<button class="btn xs" data-a="docDetach" data-v="${f.no}">Detach</button><button class="btn xs dark" data-a="docAccept" data-v="${f.no}">Accept</button></span>`
+   :`<span class="lkc-act">${eye}<button class="ib" data-a="docDetach" data-v="${f.no}" data-tip="Detach from case">${ic('trash',15)}</button></span>`;
+  return `<div class="lkc ${sel==='f:'+f.no?'sel':''} ${lit?'lit':''} ${f.unread?'warn':''}" data-a="lnk" data-v="f:${f.no}" data-e="lkc-${f.no}">
+   <div class="lkc-1"><span class="lkc-g">${ic('grip',14)}</span><span class="lkc-n">${f.no} · ${esc(f.n)}</span>${acts}</div>
+   <div class="lkc-2"><span>${esc((f.d||'').replace(/, \d{4}.*/,''))}</span><i>·</i><span>${esc(f.src)}</span>${f.unread?'':`<i>·</i><span class="lkc-m">${esc(f.cat||'Uploaded')}</span>`}<i>·</i><span>${n} page${n>1?'s':''}</span><i>·</i>${use}${tag}</div></div>`};
+ const empty=`<div class="lk-empty" data-e="lkempty">${ic('docs',20)}<b>No documents found yet</b><span>Epic was last searched at ${S.docsAt||'9:14am'}.</span><button class="btn xs" data-a="fetchDocs" ${S.fetching?'disabled':''}>${S.fetching?spin(12)+' Searching…':ic('reload',12)+' Search Epic again'}</button></div>`;
+ return `<div class="lk-rh"><b>Attached documents</b><span>· ${fs.length}</span></div><div class="lk-files ${fs.length>10?'scroll':''}">${fs.map(card).join('')||empty}</div>`;
+}
+
+/* --- Search bar: last checked time --- */
+function lkBar(){
+ const n=attachedFiles().length,locked=attLocked(),q=S.epicQ||'';
+ const chk=S.fetching?`<span class="lkchk">${spin(12)} Checking Epic…</span>`:`<span class="lkchk" data-tip="Last time Ascertain searched Epic for this patient’s documents">Epic checked ${S.docsAt||'9:14am'}</span>`;
+ return `<div class="prbar lk-bar"><div class="prbar-l"><div class="srch-w"><div class="srch ${S.epicOpen&&q.trim()?'on':''}">${ic('search',16)}<input placeholder="Search Epic" data-k="epicQ" data-bind="epicQ" value="${esc(q)}" autocomplete="off">${q?`<button class="srch-x" data-a="epicClear">${ic('x',14)}</button>`:''}</div>${epicDrop()}</div>
+  <button class="btn attc2" data-a="browse" data-tip="See what’s attached to this case">${ic('docs',16)} ${n} attachment${n===1?'':'s'}</button></div>
+  <div class="prbar-r">${chk}<button class="iconbtn lkre" data-a="fetchDocs" data-tip="Check Epic again" ${S.fetching?'disabled':''}>${ic('reload',16)}</button><button class="btn" data-a="browse">Browse</button><button class="btn up" data-a="upload" ${locked?'disabled':''}>${ic('upload',16)} Upload</button></div></div>`;
+}
+
+/* --- Epic index: metadata-only documents, scales to hundreds --- */
+const EPIC_META=(()=>{const R={nw:{n:186,start:[2026,10,16],deps:['Ortho inpatient','Nursing','Case management','Radiology','Lab','Pharmacy','Rehab services'],types:['Nursing note','Progress note','Case management note','Lab results','Imaging report','Medication administration record','Consult note','Therapy note'],tdep:['Nursing','Ortho inpatient','Case management','Lab','Radiology','Pharmacy','Ortho inpatient','Rehab services']},
+  st:{n:212,start:[2026,10,4],deps:['Bay Cardiology','Primary care','Lab','Radiology','Pharmacy'],types:['Office visit note','Lab results','Telephone encounter','Imaging report','Medication list','Letter','Consult note','Patient message'],tdep:['Bay Cardiology','Lab','Bay Cardiology','Radiology','Pharmacy','Primary care','Bay Cardiology','Primary care']}};
+ const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],out={};
+ for(const k in R){const c=R[k],d0=new Date(c.start[0],c.start[1],c.start[2]),L=[];
+  EPIC_EXTRA[k].forEach((x,i)=>L.push({no:'mx'+i,n:x.n,d:x.d.replace(/ at .*/,''),dep:c.deps[i%c.deps.length],type:x.cat}));
+  for(let i=0;i<c.n-EPIC_EXTRA[k].length;i++){const d=new Date(d0.getTime()-Math.floor(i*1.7+.4)*864e5),ti=(i*5+3)%c.types.length,ty=c.types[ti];
+   const mm=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');
+   L.push({no:'m'+i,n:`${ty} ${mm}-${dd}-${d.getFullYear()}.pdf`,d:`${M[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`,dep:c.tdep[ti],type:ty})}
+  out[k]=L}
+ return out})();
+const metaPool=()=>{const have=new Set(S.files.map(f=>f.n));return EPIC_META[T.scn].filter(x=>!have.has(x.n))};
+function epicAll(){
+ const q=(S.epicQ||'').toLowerCase().trim();if(!q)return [];
+ const words=q.split(/\s+/),hit=s=>words.every(w=>s.toLowerCase().includes(w));
+ const stored=S.files.filter(f=>f.src==='Epic'&&hit(f.n+' '+(f.cat||'')));
+ const meta=metaPool().filter(x=>hit(x.n+' '+x.d+' '+x.dep)).map(x=>({...x,src:'Epic',meta:1}));
+ return [...stored,...meta];
+}
+function epicResults(){return epicAll().slice(0,S.epicLim||8)}
+function epicDrop(){
+ if(!S.epicOpen||!(S.epicQ||'').trim())return '';
+ const all=epicAll(),res=all.slice(0,S.epicLim||8),q=S.epicQ;
+ let body;
+ if(S.epicLoading)body=`<div class="esr-st">${spin(14)} Searching Epic for ${esc(SC().p.name)}…</div>`;
+ else if(!res.length)body=`<div class="esr-st">No Epic documents match “${esc(q)}”. Last indexed ${S.docsAt||'9:14am'}.</div>`;
+ else body=`<div class="esr-list">${res.map((f,i)=>{
+   const tag=f.meta?`<span class="esr-tag ep" data-tip="Known from Epic’s index only. Ascertain downloads the PDF when you attach it.">Epic only</span>`:`<span class="esr-tag st" data-tip="The PDF is stored in Ascertain">In Ascertain</span>`;
+   const sub=f.meta?`${esc(f.d)} · ${esc(f.dep)}`:`${esc(f.cat||'')} · ${esc((f.d||'').replace(/ at .*/,''))} · ${f.s||''}`;
+   const btn=f.att?`<span class="esr-ok">${ic('check',14)} Attached</span>`:`<button class="btn xs" data-a="epicAttach" data-v="${f.no}">${S.epicAdding===String(f.no)?spin(12):ic('plus',12)} ${f.meta?'Import & attach':'Attach'}</button>`;
+   return `<div class="esr-r ${i===(S.epicI||0)?'hi':''} ${f.meta?'meta':''}" data-e="er-${f.no}"><span class="dp2-ic">${f.meta?`<span class="mdoc">${ic('file0',16)}</span>`:(TH[f.t]||TH.pdf)}</span><span class="esr-m"><span class="esr-n">${hlq(f.n,q)}</span><span class="esr-s">${sub}</span></span>${tag}
+    ${f.meta?'':`<button class="iconbtn" data-a="preview" data-v="${f.no}" data-tip="Preview">${ic('eye',16)}</button>`}${btn}</div>`}).join('')}</div>`;
+ const more=all.length>res.length&&!S.epicLoading;
+ return `<div class="esr" data-x="esr"><div class="esr-h"><span>Epic · ${esc(SC().p.name)} · MRN ${SC().p.mrn}</span>${res.length&&!S.epicLoading?`<span>${more?`Showing ${res.length} of ${all.length}`:`${all.length} result${all.length>1?'s':''}`}</span>`:''}</div>${body}
+  <div class="esr-f"><span>↑↓ to move · Enter to attach · Esc to close</span><span style="display:flex;gap:12px">${more?`<button class="link sm" data-a="epicMore">Show ${Math.min(8,all.length-res.length)} more</button>`:''}<button class="link sm" data-a="browseEpic">See all in Documents</button></span></div></div>`;
+}
+A.epicMore=()=>{S.epicLim=(S.epicLim||8)+8;S.epicOpen=true};
+A.browseEpic=()=>{S.panel='docs';S.fileQ=S.epicQ||'';S.epicOpen=false;S.epixLim=25};
+document.addEventListener('input',e=>{if(e.target.dataset?.bind==='epicQ')S.epicLim=8;if(e.target.dataset?.bind==='epixQ')S.epixLim=25});
+function importMeta(x){const no=Math.max(...S.files.map(z=>z.no))+1,kb=40+((no*37)%260);
+ const f={n:x.n,cat:x.type,d:x.d+' at 9:00 AM',s:kb+' KB',t:'pdf',src:'Epic',no,att:false,sel:false,imp:1};S.files.push(f);return f}
+A.epicAttach=v=>{if(attLocked())return 'skip';
+ let f=S.files.find(x=>String(x.no)===String(v)),wasMeta=false;
+ if(!f){const x=epicAll().find(r=>String(r.no)===String(v));if(!x)return;wasMeta=true;f=importMeta(x)}
+ S.epicAdding=String(v);
+ later(wasMeta?900:500,()=>{S.epicAdding=null;f.att=true;f.sel=true;f.user=1;S.dsel=null;
+  ev({icon:'docs',title:`${wasMeta?'Imported and attached':'Attached'} <b>${esc(f.cat||'document')}</b> from Epic`,meta:`<span>${esc(f.n)} · searched “${esc(S.epicQ)}”</span>`});
+  toast(`${wasMeta?'Imported and attached':'Attached'} ${f.n}`,'docs');checkReady()});
+};
+
+/* --- Documents drawer: In Ascertain vs Epic index tabs --- */
+function docsPanel(){
+ let h=docsPanel8();const tab=S.dpTab||'asc';
+ const tabs=`<div class="dp2-fh dp2-tabs"><button class="${tab==='asc'?'on':''}" data-a="dpTab" data-v="asc" data-tip="Documents stored in Ascertain">${ic('folder1',16)}<span>In Ascertain</span><span class="m">${S.files.length}</span></button><button class="${tab==='epic'?'on':''}" data-a="dpTab" data-v="epic" data-tip="Documents listed in Epic but not stored in Ascertain yet">${ic('docs',16)}<span>Epic index</span><span class="m">${metaPool().length}</span></button></div>`;
+ h=h.replace(/<div class="dp2-fh">[\s\S]*?<\/div>/,tabs);
+ if(tab==='epic'){const i=h.indexOf('<div class="dp2-c">');h=h.slice(0,i)+epixView()+'</div></div>'}
+ return h;
+}
+A.dpTab=v=>{S.dpTab=v};
+function epixView(){
+ const q=(S.epixQ||'').toLowerCase().trim(),words=q?q.split(/\s+/):[];
+ const all=metaPool().filter(x=>words.every(w=>(x.n+' '+x.d+' '+x.dep).toLowerCase().includes(w))),lim=S.epixLim||25,rows=all.slice(0,lim),locked=attLocked();
+ return `<div class="dp2-c" data-e="epix">
+  <div class="dp2-bar"><div class="srch">${ic('search',16)}<input placeholder="Search by name, date or department" data-k="epixQ" data-bind="epixQ" value="${esc(S.epixQ||'')}"></div>
+   <div class="dp2-act"><span class="lkchk" data-tip="Last time Ascertain read Epic’s document list">Indexed ${S.docsAt||'9:14am'}</span><button class="btn" data-a="fetchDocs" ${S.fetching?'disabled':''}>${S.fetching?spin(14):ic('reload',16)} Refresh</button></div></div>
+  <div class="epx-note">${ic('info',14)}<span>Only Epic’s index is known for these. Size, type and preview become available after you import them.</span></div>
+  <div class="dp2-tb"><div class="dp2-th"><span class="dth" style="width:24px"></span><span class="dth" style="width:262px">Name</span><span class="dth" style="width:104px">Date</span><span class="dth" style="width:140px">Department</span></div>
+   <div class="dp2-rows">${rows.map(x=>`<div class="dp2-r" data-e="ex-${x.no}"><span class="dp2-ic mdoc">${ic('file0',16)}</span><span style="width:262px">${hlq(x.n,S.epixQ||'')}</span><span style="width:104px">${esc(x.d)}</span><span style="width:140px">${esc(x.dep)}</span><span style="flex:1"></span><button class="btn xs" data-a="epixImport" data-v="${x.no}" ${locked||S.epixAdding===x.no?'disabled':''}>${S.epixAdding===x.no?spin(12)+' Importing…':'Import'}</button></div>`).join('')||`<div class="fempty">No Epic documents match.</div>`}</div></div>
+  <div class="dp2-ft"><span>Showing ${rows.length} of ${all.length}</span>${all.length>rows.length?`<button class="btn" data-a="epixMore">Load ${Math.min(25,all.length-rows.length)} more</button>`:''}</div></div>`;
+}
+A.epixMore=()=>{S.epixLim=(S.epixLim||25)+25};
+A.epixImport=v=>{const x=metaPool().find(m=>m.no===v);if(!x)return 'skip';S.epixAdding=v;
+ later(900,()=>{S.epixAdding=null;const f=importMeta(x);ev({icon:'docs',by:'Documentation Agent',title:`Imported <b>${esc(f.cat)}</b> from Epic`,meta:`<span>${esc(f.n)} · stored in Ascertain, not attached</span>`});toast(`Imported ${f.n}`,'docs')})};
+
+/* --- Payer Requirements: Attachments / Clinical Questionnaire tabs --- */
+function attachments(){
+ syncDocs();const tab=S.prTab||'att',un=cqOpen();
+ const seg=`<div class="cqseg"><button class="${tab==='att'?'on':''}" data-a="prTab" data-v="att">Attachments</button><button class="${tab==='cq'?'on':''}" data-a="prTab" data-v="cq">Clinical Questionnaire${un&&!isPost()?`<span class="cqdot" data-tip="${un} unanswered">${un}</span>`:''}</button></div>`;
+ return `${lkBar()}<div class="lk"><div class="lk-l">${seg}${tab==='cq'?`<div class="lk-g cqw" data-e="cqv">${cqView()}</div>`:lkLeft()}</div><div class="lk-rp">${lkRight()}</div></div>`;
+}
+
+
+/* ================= 2.17: one Documents list (stored + Epic not ingested), filter dropdown ================= */
+function docsPanel(){return docsPanel8()}
+const clsList=()=>[...new Set(S.files.map(f=>f.cat||'Uploaded'))].sort();
+function docsPanel4(){
+ const sel=dsel(),q=(S.fileQ||'').toLowerCase().trim(),src=S.attSrc||[],cls=S.attCls||[],locked=attLocked();
+ const words=q?q.split(/\s+/):[],hit=t=>words.every(w=>t.toLowerCase().includes(w));
+ const stored=S.files.filter(f=>hit(f.n+' '+(f.cat||''))&&(!src.length||src.includes(f.src))&&(!cls.length||cls.includes(f.cat||'Uploaded')));
+ const metaAll=cls.length||(src.length&&!src.includes('Epic'))?[]:metaPool().filter(x=>hit(x.n+' '+x.d)).map(x=>({...x,src:'Epic',meta:1}));
+ const k=S.attSort?.k||'d',d=S.attSort?.d||-1;
+ const key=f=>k==='d'?Date.parse((f.d||'').replace(/ at .*/,''))||0:k==='cat'?(f.meta?'':String(f.cat||'').toLowerCase()):String(f[k]||'').toLowerCase();
+ const grp=!S.dUserSort,srt=a=>[...a].sort((a,b)=>{if(grp){const ga=a.att?0:1,gb=b.att?0:1;if(ga!==gb)return ga-gb}const A_=key(a),B_=key(b);return (A_>B_?1:A_<B_?-1:0)*d});
+ const lim=S.epixLim||25,metaShown=srt(metaAll).slice(0,lim),files=srt([...stored,...metaShown]);
+ const add=[...sel].filter(n=>!S.files.find(f=>f.no===n)?.att).length,rem=S.files.filter(f=>f.att&&!sel.has(f.no)).length,changed=add+rem;
+ const all=stored.length&&stored.every(f=>sel.has(f.no));
+ const cb=(on,a,v)=>`<button class="dcb ${on?'on':''}" data-a="${a}" data-v="${v}" ${locked?'disabled':''}>${on?ic('check',12):''}</button>`;
+ const sh=(kk,l,w)=>`<button class="dth" style="width:${w}px" data-a="dsort" data-v="${kk}">${l}${k===kk?`<span class="m" style="display:inline-flex">${ic(d>0?'chevU':'chevD',12)}</span>`:''}</button>`;
+ const dt=s=>{const m=/^([A-Z][a-z]{2}) (\d+), (\d{4})/.exec(s||'');return m?`${m[1]} ${m[2]}, ${m[3]}`:esc(s||'—')};
+ const nf=src.length+cls.length;
+ const row=f=>{
+  if(f.meta){const busy=S.epixAdding===f.no;return `<div class="dp2-r meta" data-e="dm-${f.no}">
+   <button class="dpeye" data-a="openEpic" data-v="${f.no}" data-tip="Open in Epic">${ic('eye',14)}</button><span class="dp2-ic dmic">${TH.pdf}</span>
+   <span class="dp2-n" style="width:170px" data-a="openEpic" data-v="${f.no}" data-tip="Not in Ascertain yet · opens in Epic">${hlq(f.n,S.fileQ||'')}</span><span style="width:110px">Epic</span><span style="width:130px">—</span><span style="width:104px">${dt(f.d)}</span><span style="width:60px">—</span>
+   <button class="dimp" data-a="epixImport" data-v="${f.no}" ${busy||locked?'disabled':''} data-tip="Copy this document into Ascertain">${busy?spin(12)+' Importing…':`Import ${ic('download',12)}`}</button></div>`}
+  const on=sel.has(f.no),auto=f.auto||f.src!=='Manual Upload'&&!f.user;
+  return `<div class="dp2-r ${on?'on':''}" data-e="dr-${f.no}" data-pv="${f.no}">${cb(on,'dpick',f.no)}<span class="dp2-ic">${TH[f.t]||TH.pdf}</span>
+   <span class="dp2-n" style="width:170px" data-a="preview" data-v="${f.no}">${hlq(f.n,S.fileQ||'')}</span><span style="width:110px">${f.src}</span><span style="width:130px">${esc(f.cat||'—')}</span><span style="width:104px">${dt(f.d)}</span><span style="width:60px">${f.s||'—'}</span>
+   ${f.att?`<span class="dpill ${auto?'auto':'user'}">${auto?'Auto Attached':'User Added'}</span>`:''}</div>`};
+ const more=metaAll.length>metaShown.length?`<div class="dp2-more"><span>Showing ${metaShown.length} of ${metaAll.length} Epic documents not in Ascertain</span><button class="link sm" data-a="epixMore">Load ${Math.min(25,metaAll.length-metaShown.length)} more</button></div>`:'';
+ const fm=S.dfOpen?`<div class="dpf-menu" data-x="dpf">
+   <div class="dpf-g">Source</div>${srcs().map(x=>`<button class="dpf-i" data-a="srcF" data-v="${x}"><span class="dcb ${src.includes(x)?'on':''}">${src.includes(x)?ic('check',12):''}</span>${esc(x)}</button>`).join('')}
+   <div class="dpf-g">Classification</div><div class="dpf-sc">${clsList().map(x=>`<button class="dpf-i" data-a="clsF" data-v="${esc(x)}"><span class="dcb ${cls.includes(x)?'on':''}">${cls.includes(x)?ic('check',12):''}</span>${esc(x)}</button>`).join('')}</div>
+   <div class="dpf-f"><button class="link sm" data-a="dfClear" ${nf?'':'disabled'}>Clear filters</button></div></div>`:'';
+ return `<div class="panel dp2" data-x="panel-docs">
+  <div class="dp2-h"><div style="flex:1"><div class="dp2-t">Documents</div><div class="dp2-s">${S.files.length} in Ascertain · ${metaPool().length} more in Epic · ${attachedFiles().length} attached to this case</div></div><button class="iconbtn" data-a="panel" data-v="">${ic('x',16)}</button></div>
+  <div class="dp2-w"><div class="dp2-fh">${ic('folder1',16)}<span>Patient Documents</span></div>
+   <div class="dp2-c">
+    <div class="dp2-bar"><div class="srch">${ic('search',16)}<input placeholder="Search" data-k="fileQ2" data-bind="fileQ" value="${esc(S.fileQ)}"></div>
+     <div class="dp2-act"><button class="btn" data-a="fetchDocs" ${S.fetching?'disabled':''}>${S.fetching?spin(14):ic('reload',16)} Fetch Documents</button>
+      <span class="dpf-w"><button class="btn ib ${nf||S.dfOpen?'on':''}" data-a="dfilter" data-tip="Filter">${ic('tbFilter',16)}${nf?`<span class="dpf-n">${nf}</span>`:''}</button>${fm}</span></div></div>
+    ${uploadQueue()}
+    <div class="dp2-tb"><div class="dp2-th">${cb(all,'dall','')}${sh('n','Name',202)}${sh('src','Source',110)}${sh('cat','Classification',130)}${sh('d','Date Created',104)}<span class="dth" style="width:60px">Size</span></div>
+     <div class="dp2-rows">${files.map(row).join('')||`<div class="fempty">No documents match.</div>`}${more}</div></div>
+    <div class="dp2-ft"><span>${sel.size} file${sel.size===1?'':'s'} selected</span><div style="display:flex;gap:8px">${changed?`<button class="btn" data-a="dcancel">Cancel</button>`:''}<button class="btn dark" data-a="dattach" ${!changed||locked?'disabled':''}>${!changed?'Attach files':rem&&!add?`Remove ${rem} file${rem>1?'s':''}`:add&&rem?`Update ${add+rem} files`:`Attach ${add} file${add>1?'s':''}`}</button></div></div>
+   </div></div></div>`;
+}
+A.dall=()=>{const s=dsel(),L=S.files,all=L.every(f=>s.has(f.no));L.forEach(f=>all?s.delete(f.no):s.add(f.no))};
+A.clsF=v=>{const a=S.attCls||(S.attCls=[]),i=a.indexOf(v);i>=0?a.splice(i,1):a.push(v)};
+A.dfClear=()=>{S.attSrc=[];S.attCls=[]};
+A.dsort=v=>{const k=v||'d';S.dUserSort=1;S.attSort={k,d:S.attSort?.k===k?-(S.attSort.d||1):(k==='d'?-1:1)}};
+A.openEpic=v=>{const x=metaPool().find(m=>m.no===v);if(!x)return 'skip';toast(`Opening ${x.n} in Epic`,'docs');return 'skip'};
+document.addEventListener('mousedown',e=>{if(S.dfOpen&&!e.target.closest('.dpf-w')){S.dfOpen=false;render()}});
+{const _ss=A.srcF;A.srcF=v=>{const a=S.attSrc||(S.attSrc=[]),i=a.indexOf(v);i>=0?a.splice(i,1):a.push(v)}}
+
+
+/* ================= 2.18: status + patient link in the sticky header ================= */
+function topbar(){
+ const lk=`<button class="iconbtn" data-a="copyLink" data-tip="Copy case link">${ic('link',16)}</button>`;
+ return topbar0().replace(lk,'').replace(`<b>${SC().p.name}</b>`,`<span class="tb-lk">${lk}</span><a class="tb-pt" data-a="ptLink" data-tip="Open patient page">${SC().p.name}</a><span class="tb-st">${statusChip()}</span>`);
+}
+A.ptLink=()=>{toast(`Opens ${SC().p.name}’s patient page`,'user');return 'skip'};
+
+
+/* ================= 2.19: minimize Authorization History + Insurance when complete ================= */
+const MINI={
+ auth:()=>!S.authLoading&&!!S.authChecked,
+ ins:()=>!!(S.memberId||'').trim()&&!!PAYER()};
+const miniSum={
+ auth:()=>S.resolution?.type==='onfile'?`Auth on file${S.resolution.no?' · #'+esc(S.resolution.no):''} · checked ${esc(S.authChecked)}`:`No auth on file · checked ${esc(S.authChecked)}`,
+ ins:()=>`${esc(PAYER().name.replace(/ \((HMO|PPO)\)$/,''))} · ${esc(S.memberId)}`};
+function secCard(s,i){
+ let h=secCard0(s,i);
+ const loaded=S.ingestStep>i;
+ if(!MINI[s.id]||!loaded||S.phase==='ingesting')return h;
+ const can=MINI[s.id]()&&!secFlag(s.id);
+ if(!can)return h;
+ const open=!!(S.secOpen&&S.secOpen[s.id]);
+ const t=`<span style="flex:1">${s.title}</span>`;
+ h=h.replace(t,`<span class="mn-t">${s.title}</span>${open?'':`<span class="mn-s" data-e="mns-${s.id}">${miniSum[s.id]()}</span>`}<span class="sp" style="flex:1"></span><button class="ctx-t" data-a="secT" data-v="${s.id}" data-tip="${open?'Minimize':'Expand'}">${ic(open?'minus':'plus2',14)}</button>`);
+ h=h.replace('<div class="ch">',`<div class="ch mn-h" data-a="secT" data-v="${s.id}">`);
+ if(!open)h=h.replace(/<div class="cb[\s\S]*<\/div><\/section>$/,'</section>').replace('<section class="card','<section class="card mini');
+ return h;
+}
+A.secT=v=>{S.secOpen=S.secOpen||{};S.secOpen[v]=!S.secOpen[v]};
+{const _g=A.goto;A.goto=v=>{if(MINI[v]){S.secOpen=S.secOpen||{};if(!S.secOpen[v]){S.secOpen[v]=true;render()}}return _g(v)}}
+
+
+/* ================= 2.20: minimize every section, Payer Requirements progress, Submission Routing (recipient match) ================= */
+/* --- All fax submissions are automated --- */
+
+/* --- Minimize any section except Payer Requirements and Submission Routing --- */
+const NOMIN=['att','sub'];
+Object.assign(miniSum,{
+ cp:()=>`${T.scn==='nw'?3:2} comments`,
+ hist:()=>'Last fax failed Nov 12',
+ elig:()=>`Active · ${esc(PAYER().name.replace(/ \((HMO|PPO)\)$/,''))}`,
+ pcp:()=>esc(SC().pcp.name),
+ dx:()=>'Diagnosis codes on file',
+ proc:()=>'Procedure codes on file',
+ req:()=>'Request details on file'});
+function secCard(s,i){
+ let h=secCard0(s,i);
+ const loaded=S.ingestStep>i;
+ if(s.id==='sub'&&loaded)h=h.replace('<div class="cb ','<div class="cb flush rmw ');
+ if(s.id==='att'&&loaded)h=h.replace(`<span style="flex:1">${s.title}</span>`,`<span style="flex:1">${s.title}</span>${prProgress()}`);
+ if(NOMIN.includes(s.id)||!loaded||S.phase==='ingesting')return h;
+ const st=S.secSt&&S.secSt[s.id];
+ const autoMin=MINI[s.id]&&MINI[s.id]()&&!secFlag(s.id);
+ const open=st?st==='open':!autoMin;
+ const sum=miniSum[s.id]?miniSum[s.id]():'';
+ const t=`<span style="flex:1">${s.title}</span>`;
+ h=h.replace(t,`<span class="mn-t">${s.title}</span>${open||!sum?'':`<span class="mn-s" data-e="mns-${s.id}">${sum}</span>`}<span class="sp" style="flex:1"></span><button class="ctx-t" data-a="secT" data-v="${s.id}" data-tip="${open?'Minimize':'Expand'}">${ic(open?'minus':'plus2',14)}</button>`);
+ h=h.replace('<div class="ch">',`<div class="ch mn-h" data-a="secT" data-v="${s.id}">`);
+ if(!open)h=h.replace(/<div class="cb[\s\S]*<\/div><\/section>$/,'</section>').replace('<section class="card','<section class="card mini');
+ return h;
+}
+A.secT=v=>{S.secSt=S.secSt||{};const i=secs().findIndex(x=>x.id===v),cur=S.secSt[v]||((MINI[v]&&MINI[v]()&&!secFlag(v))?'closed':'open');S.secSt[v]=cur==='open'?'closed':'open'};
+{const _g=A.goto;A.goto=v=>{S.secSt=S.secSt||{};if(!NOMIN.includes(v)&&S.secSt[v]!=='open'){S.secSt[v]='open';render()}return _g(v)}}
+
+/* --- Payer Requirements progress: one bar per rule/question, grouped above 10 --- */
+function prItems(){
+ const R=allRules().map(r=>{const st=ruleSt(r);return{l:r.label,st:st==='met'?'met':st==='review'?'review':r.opt?'opt':'miss',g:r.g==='mn'?'Medical necessity':'Document requirements'}});
+ const Q=cqList().map(q=>{const s=qState(q);return{l:q.t,st:s.ans===null?'miss':s.by==='review'?'review':'met',g:'Clinical questionnaire'}});
+ return {R,Q};
+}
+function prProgress(){
+ const {R,Q}=prItems(),all=[...R,...Q],rank={miss:3,review:2,opt:1,met:0};
+ let segs;
+ if(all.length<=10)segs=all.map(x=>({st:x.st,tip:`${x.g}: ${x.l}`}));
+ else{
+  const worst=a=>a.reduce((w,x)=>rank[x.st]>rank[w]?x.st:w,'met');
+  const slots=Q.length?9:10,size=Math.ceil(R.length/slots),groups=[];
+  for(let i=0;i<R.length;i+=size)groups.push(R.slice(i,i+size));
+  segs=groups.map(g=>({st:worst(g),tip:g.map(x=>`${x.st==='met'?'✓':x.st==='review'?'•':'✕'} ${x.l}`).join('\n')}));
+  if(Q.length)segs.push({q:1,st:worst(Q),tip:`Clinical questionnaire · ${Q.filter(x=>x.st==='met').length} of ${Q.length} answered`});
+ }
+ const met=all.filter(x=>x.st==='met').length,tot=all.filter(x=>x.st!=='opt').length||all.length;
+ return `<span class="prp" data-tip="${esc(`${R.length} rules · ${Q.length} questions${all.length>10?' · grouped into '+segs.length+' bars':''}`)}"><span class="prp-b">${segs.map((x,i)=>`<i class="${x.st} ${x.q?'q':''}" data-tip="${esc(x.tip)}"></i>`).join('')}</span><span class="prp-t">${Math.min(met,tot)} of ${tot} met</span></span>`;
+}
+
+/* --- Submission Routing: recipient match (Mercury-style) + preview --- */
+function rmCands(){
+ if(T.scn==='nw')return [
+  {id:'portal',name:'Aetna Medicare UM — Post-acute',kind:'Portal',v:'Aetna post-acute portal',src:'Payer directory'},
+  {id:'payer',name:'Aetna post-acute intake',kind:'Fax',v:'(800) 555-0147',src:'Payer directory'}];
+ return [
+  {id:'pcp-0',name:SC().pcp.name,kind:'Fax',v:SC().pcp.fax,src:'Humana eligibility'},
+  {id:'pcp-1',name:SC().ehrPcp.name,kind:'Fax',v:SC().ehrPcp.fax,src:'EHR · last fax failed Nov 12'},
+  {id:'payer',name:'Humana Clinical Intake — Florida',kind:'Fax',v:'(800) 555-0128',src:'Payer directory'},
+  {id:'portal',name:'Humana via Availity',kind:'Portal',v:'Availity',src:'Payer directory'}];
+}
+const rmRec=()=>T.scn==='nw'?'portal':'pcp-0';
+function rmCur(){
+ if(T.scn==='nw')return RT().nw;
+ if(T.route==='portalfax')return 'portal';
+ if(T.route==='pcp')return S.st.faxFixed?'pcp-0':'pcp-1';
+ return T.route;
+}
+function rmApply(id,quiet){
+ const was=routeInfo();
+ if(T.scn==='nw')RT().nw=id;
+ else if(id.startsWith('pcp')){T.route='pcp';RT().to.pcp=0;S.st.faxFixed=id==='pcp-0';S.st.pcpFax=SC().pcp.fax}
+ else T.route=id;
+ S.rmOk=false;S.rmPick=false;S.rmQ='';
+ const now=routeInfo();
+ if(!quiet)ev({icon:now.fax?'printer':'globe',title:'Submission recipient changed',meta:`<span><s>${esc(was.r)} · ${esc(was.d)}</s> → ${esc(now.r)} · ${esc(now.d)}</span>`});
+ checkReady();
+}
+A.rmUse=()=>{if(readOnly())return 'skip';const cur=rmCur(),rec=rmRec();
+ if(cur!==rec){rmApply(rec);S.rmOk=true;toast('Using the matched recipient','check');return}
+ S.rmOk=true;const r=routeInfo();ev({icon:'circleCheck',title:'Recipient confirmed',meta:`<span>${esc(r.r)} · ${r.fax?'Automated fax':'Portal'} ${esc(r.d)}</span>`});toast('Recipient confirmed','check')};
+A.rmUndo=()=>{S.rmOk=false};
+A.rmPick=v=>{if(readOnly())return 'skip';rmApply(v);toast('Recipient changed',routeInfo().fax?'printer':'globe')};
+A.rmOpen=()=>{S.rmPick=true;setTimeout(()=>document.querySelector('[data-k="rmQ"]')?.focus(),20)};
+document.addEventListener('focusin',e=>{if(e.target.dataset?.k==='rmQ'&&!S.rmPick){S.rmPick=true;render()}});
+document.addEventListener('mousedown',e=>{if(S.rmPick&&!e.target.closest('.rm-sw')){S.rmPick=false;render()}});
+A.rmZoom=v=>{S.rmZ=Math.max(.7,Math.min(1.3,(S.rmZ||1)+(+v)))};A.rmZr=()=>{S.rmZ=1};
+A.rmCopy=()=>{toast('Copied cover sheet link','check');return 'skip'};
+A.rmDl=()=>{toast('Downloading cover sheet','download');return 'skip'};
+
+BODY.sub=()=>{
+ if(T.scn==='st'&&T.route==='pcp')RT().to.pcp=S.st.faxFixed?0:1;
+ const r=routeInfo(),pay=PAYER(),cur=rmCur(),rec=rmRec(),C=rmCands(),c=C.find(x=>x.id===cur)||C[0],ro=readOnly(),post=isPost();
+ const strong=cur===rec;
+ const ini=c.name.replace(/^Dr\.\s*/,'').split(/[\s—-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+ const head=post?['Submitted to','The case went to this recipient.']:strong?['Recipient match',`We found a strong match based on ${T.scn==='nw'?'the payer directory and plan':'Humana eligibility and the PCP’s NPI'}.`]:['Selected recipient','This recipient doesn’t match what we found. Check it before you submit.'];
+ const tag=post?'':strong?'<span class="rm-tag ok">Strong match</span>':'<span class="rm-tag warn">Doesn’t match</span>';
+ const last=T.scn==='st'?(cur==='pcp-1'?'Last fax failed on Nov 12, 2026':'Faxed by this office before · Oct 2, 2026'):'Submitted to before · Sep 18, 2026';
+ const X=routeExtras(),cut=X.indexOf('<div class="rt-f">'),callouts=(cut<0?X:X.slice(0,cut)).replace(/<button class="btn" data-a="st(FixFax|RouteFax)">[\s\S]*?<\/button>/g,''),rest=cut<0?'':X.slice(cut);
+ const box=`<div class="rm-box">
+   <div class="rm-top"><span class="rm-av">${ini}</span><div class="rm-n"><div class="rm-nm"><b>${esc(c.name)}</b>${tag}</div><div class="rm-s">${last}</div></div>${ro?'':`<button class="link sm rm-chg" data-a="rmOpen">Change</button>`}</div>
+   <div class="rm-row"><span class="rm-ic">${ic('shield',16)}</span><div class="rm-c"><div class="rm-l">Payer</div><div class="rm-v">${esc(pay.name)} <span class="pchip">Primary</span></div></div></div>
+   <div class="rm-row"><span class="rm-ic">${ic(c.kind==='Fax'?'printer':'globe',16)}</span><div class="rm-c rm-g"><div><div class="rm-l">Submission method</div><div class="rm-v">${c.kind==='Fax'?'Automated fax':'Automated portal'}</div></div><div><div class="rm-l">${c.kind==='Fax'?'Fax number':'Portal'}</div><div class="rm-v">${esc(c.v)}</div></div></div></div>
+   <div class="rm-row"><span class="rm-ic">${ic('info',16)}</span><div class="rm-c"><div class="rm-l">Source</div><div class="rm-v">${esc(c.src)}</div></div></div></div>`;
+ const recC=C.find(x=>x.id===rec);
+ const cta=post||ro?'':S.rmOk&&strong?`<div class="rm-ok" data-e="rmok">${ic('circleCheck',16)}<span>Recipient confirmed · ${c.kind==='Fax'?'automated fax to':'portal'} ${esc(c.v)}</span><button class="link sm" data-a="rmUndo">Undo</button></div>`
+  :`<button class="rm-cta" data-a="rmUse">${strong?'Continue with matched recipient':`Use matched recipient · ${esc(recC.name)}`}</button>`;
+ const q=(S.rmQ||'').toLowerCase().trim(),alts=C.filter(x=>x.id!==cur&&(!q||(x.name+' '+x.v+' '+x.src).toLowerCase().includes(q)));
+ const drop=S.rmPick?`<div class="rm-dd" data-x="rmdd">${alts.map(x=>`<button class="rm-di" data-a="rmPick" data-v="${x.id}"><span class="rm-av sm">${ic(x.kind==='Fax'?'printer':'globe',14)}</span><span class="rm-dm"><span class="rm-dn">${esc(x.name)}${x.id===rec?'<span class="rm-tag ok">Strong match</span>':''}</span><span class="rm-ds">${x.kind==='Fax'?'Automated fax':'Portal'} · ${esc(x.v)} · ${esc(x.src)}</span></span></button>`).join('')||'<div class="rm-de">No other recipients match.</div>'}</div>`:'';
+ const other=post||ro?'':`<div class="rm-or"><span>OR</span></div>
+   <div class="rm-l2">Search for another recipient</div>
+   <div class="rm-sw"><div class="srch rm-in">${ic('search',16)}<input placeholder="Search by name, fax number or portal" data-k="rmQ" data-bind="rmQ" value="${esc(S.rmQ||'')}" autocomplete="off"></div>${drop}</div>
+   <div class="rm-new">Adding someone new? <button class="link sm" data-a="toast" data-v="Add a recipient — coming soon">Add recipient</button></div>`;
+ const L=`<div class="rm-l-p"><div class="rm-h"><div class="rm-t">${head[0]}</div><div class="rm-d">${head[1]}</div></div>${box}${callouts}${cta}${other}${rest}</div>`;
+ const z=S.rmZ||1,fname=r.fax?`Fax cover — ${r.r.replace(/,.*$/,'')}.pdf`:`${r.d} submission.pdf`;
+ const prev=r.fax?`<div class="rm-sheet" style="transform:scale(${z})">${faxSheet(380)}</div>`
+  :`<div class="rm-sheet" style="transform:scale(${z})"><div class="pcard2 rm-pc"><div class="pc-h">${ic('globe',16)} ${esc(r.d)}</div><div class="pc-r"><span>Recipient</span><span>${esc(r.r)}</span></div><div class="pc-r"><span>Submitted by</span><span>Submission Agent (Auto)</span></div><div class="pc-r"><span>Documents</span><span>${attachedFiles().length} attached</span></div></div></div>`;
+ const R=`<div class="rm-r-p"><div class="rm-stage">${prev}</div>
+   <div class="rm-tb"><button class="ib" data-a="rmCopy" data-tip="Copy link">${ic('copy2',16)}</button><span class="rm-tbd"></span><span class="rm-fn" title="${esc(fname)}">${esc(fname)}</span><button class="ib" data-a="rmDl" data-tip="Download">${ic('download',16)}</button><span class="rm-tbd"></span>
+    <button class="ib" data-a="rmZoom" data-v=".1" data-tip="Zoom in">${ic('plus2',16)}</button><button class="ib" data-a="rmZoom" data-v="-.1" data-tip="Zoom out">${ic('minus',16)}</button><button class="ib" data-a="rmZr" data-tip="Reset">${ic('reload',16)}</button>${r.fax&&!ro?`<span class="rm-tbd"></span><button class="ib" data-a="changeCover" data-tip="Change cover sheet">${ic('edit',16)}</button>`:''}</div></div>`;
+ return `<div class="rm">${L}${R}</div>`;
+};
+
+
+/* ================= 2.21: Payer Requirements header, full-bleed Submission Routing, portal card ================= */
+P.ext='<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>';
+function prSegs(){
+ const {R,Q}=prItems(),all=[...R,...Q],rank={miss:3,review:2,opt:1,met:0};
+ let segs;
+ if(all.length<=10)segs=all.map(x=>({st:x.st,tip:`${x.g}: ${x.l}`,q:x.g==='Clinical questionnaire'&&x===Q[0]}));
+ else{const worst=a=>a.reduce((w,x)=>rank[x.st]>rank[w]?x.st:w,'met');
+  const slots=Q.length?9:10,size=Math.ceil(R.length/slots),groups=[];
+  for(let i=0;i<R.length;i+=size)groups.push(R.slice(i,i+size));
+  segs=groups.map(g=>({st:worst(g),tip:g.map(x=>`${x.st==='met'?'✓':x.st==='review'?'•':'✕'} ${x.l}`).join('\n')}));
+  if(Q.length)segs.push({q:1,st:worst(Q),tip:`Clinical questionnaire · ${Q.filter(x=>x.st==='met').length} of ${Q.length} answered`});}
+ const met=all.filter(x=>x.st==='met').length,tot=all.filter(x=>x.st!=='opt').length||all.length;
+ return {segs,met:Math.min(met,tot),tot,R,Q};
+}
+const ord={met:0,review:1,miss:2,opt:3};
+function prHead(hico){
+ const p=prSegs(),A_=[...p.R,...p.Q];p.miss=A_.filter(x=>x.st==='miss').length;p.rev=A_.filter(x=>x.st==='review').length;
+ return `<div class="pr-hc"><div class="pr-t"><span>Payer Requirements</span></div>
+  <div class="pr-s">${p.met} of ${p.tot} met${p.miss?`<span class="m"> · ${p.miss} missing</span>`:''}${p.rev?`<span class="m"> · ${p.rev} need${p.rev>1?'':'s'} review</span>`:''}</div>
+  <div class="pr-bars">${[...p.segs].sort((a,b)=>ord[a.st]-ord[b.st]).map(x=>`<i class="${x.st}"></i>`).join('')}</div></div>`;
+}
+{const _sc=secCard;secCard=function(s,i){
+ let h=_sc(s,i);const loaded=S.ingestStep>i;
+ if(s.id==='att'&&loaded){
+  const m=/<span class="ich"[^>]*>([\s\S]*?)<\/span><span style="flex:1">Payer Requirements<\/span>[\s\S]*?<\/span><\/span>/.exec(h);
+  if(m)h=h.replace(m[0],prHead(m[1])).replace('<div class="ch">','<div class="ch pr-h">').replace('<section class="card','<section class="card prc');
+ }
+ if(s.id==='sub'&&loaded)h=h.replace('<section class="card','<section class="card rmband');
+ return h;
+}}
+A.rmMode=v=>{if(readOnly())return 'skip';const k=rk(),i=mIdx(k);RT().mode[k+i]=v;
+ ev({icon:'globe',title:v==='Manual'?'Switched to manual portal submission':'Submission Agent will submit through the portal',meta:`<span>${esc(routeInfo().d)}</span>`});toast(v==='Manual'?'You’ll submit in the portal':'Submission Agent will submit','globe')};
+A.ppOpen=()=>{toast(`Opens ${routeInfo().d} in a new tab`,'globe');return 'skip'};
+A.ppDl=()=>{toast(`Downloading ${attachedFiles().length} documents as one PDF`,'download');return 'skip'};
+function portalCard(){
+ const r=routeInfo(),k=rk(),i=mIdx(k),man=rMode(k,i)==='Manual',ro=readOnly(),P=SC().p,nw=T.scn==='nw';
+ const rows=nw?[['Member ID',S.memberId],['Patient',P.name],['Date of birth',P.dob],['Admit date',SC().svcDate],['Level of care','Skilled nursing facility'],['Diagnosis','S72.001A · Fracture of right femur'],['Receiving facility','Bayview Rehabilitation & Nursing'],['Accepting physician','Dr. Samuel Okafor, MD']]
+  :[['Member ID',S.memberId],['Patient',P.name],['Date of birth',P.dob],['Visit date',SC().svcDate],['Procedure codes','99214, 80061, 80053'],['Diagnosis','E78.5 · Hyperlipidemia'],['Rendering provider','Bay Cardiology – Tampa']];
+ const fs=attachedFiles();
+ return `<div class="pp" data-e="pp-${man?'m':'a'}">
+  <div class="pp-h"><span class="pp-ic">${ic('globe',18)}</span><div class="pp-hm"><a class="pp-lk" data-a="ppOpen" data-tip="Open portal in a new tab">${esc(r.d)} ${ic('ext',14)}</a><span class="pp-mode" data-tip="${man?'You complete the submission in the portal':'Submission Agent completes the submission for you'}">${man?'Manual':'Automated'}</span></div></div>
+  <div class="pp-sec">${man?'Enter in the portal':'What will be submitted'}</div>
+  <div class="pp-rows">${rows.map(([l,v])=>{const pl=String(v);return `<div class="pp-r pv"><span class="pp-l">${l}</span><span class="pp-v">${esc(pl)}</span><button class="cpy" data-a="copyVal" data-v="${esc(pl)}" data-tip="Copy ${esc(l.toLowerCase())}">${ic('copy2',14)}</button></div>`}).join('')}</div>
+  <div class="pp-sec">Documents</div>
+  <div class="pp-doc"><span>${ic('docs',16)} ${fs.length} document${fs.length===1?'':'s'} attached</span><button class="btn" data-a="ppDl">${ic('download',14)} Download all</button></div>
+  ${man&&!isPost()?`<div class="pp-sec">After you submit</div><div class="pp-ref"><input class="inp" placeholder="Portal reference #" data-k="ppRef" data-bind="ppRef" value="${esc(S.ppRef||'')}"><span class="m">Paste it here so we can track the decision.</span></div>`:''}
+  ${ro?'':`<div class="pp-f">${man?`<button class="link sm" data-a="rmMode" data-v="Auto">Let Submission Agent submit instead</button>`:`<button class="link sm" data-a="rmMode" data-v="Manual">Submit manually instead</button>`}</div>`}
+ </div>`;
+}
+{const _bs=BODY.sub;BODY.sub=()=>{
+ let h=_bs();const r=routeInfo(),k=rk(),i=mIdx(k),man=!r.fax&&rMode(k,i)==='Manual';
+ h=h.replace(/<button class="link sm rm-chg" data-a="rmOpen">Change<\/button>/,'');
+ h=h.replace('<button class="rm-cta" data-a="rmUse">','<button class="btn dark rm-cta" data-a="rmUse">');
+ if(man)h=h.replace('<div class="rm-v">Automated portal</div>','<div class="rm-v">External portal · Manual</div>');
+ if(!r.fax){h=h.replace(/<div class="rm-r-p">[\s\S]*$/,`<div class="rm-r-p pp-w"><div class="rm-stage ctr">${portalCard()}</div></div></div>`)}
+ return h;
+}}
+
+
+/* ================= 2.22: Submission flow — match → method → submit → submitted / error ================= */
+T.subFail=T.subFail||'ok';
+A.subFail=v=>{if(T.subFail===v)return 'skip';T.subFail=v;toast(v==='fail'?'Next submission will fail':'Next submission will succeed','alert')};
+
+/* --- Submission methods by insurance + state --- */
+function methodOpts(){
+ const pcp=SC().pcp;
+ if(T.scn==='nw')return [
+  {id:'aportal',l:'Automated Portal',d:'Aetna post-acute portal · Submission Agent submits',route:'portal',mode:'Auto',rec:1},
+  {id:'eportal',l:'External Portal',d:'Aetna post-acute portal · you submit in the portal',route:'portal',mode:'Manual'},
+  {id:'fpayer',l:'Fax to Payer',d:'Aetna post-acute intake · (800) 555-0147',route:'payer'},
+  {id:'manual',l:'Manual Entry',d:'Record a submission made by phone or another system',manual:1}];
+ if(T.plan==='PPO')return [
+  {id:'aportal',l:'Automated Portal',d:'Availity · Submission Agent submits',route:'portal',mode:'Auto',rec:1},
+  {id:'eportal',l:'External Portal',d:'Availity · you submit in the portal',route:'portal',mode:'Manual'},
+  {id:'fpayer',l:'Fax to Payer',d:'Humana Clinical Intake — Florida · (800) 555-0128',route:'payer'},
+  {id:'manual',l:'Manual Entry',d:'Record a submission made by phone or another system',manual:1}];
+ return [
+  {id:'fpcp',l:'Fax to PCP',d:`${pcp.name} · ${pcp.fax}`,route:'pcp',rec:1,note:'Florida Humana HMO referrals go to the assigned PCP.'},
+  {id:'fpayer',l:'Fax to Payer',d:'Humana Clinical Intake — Florida · (800) 555-0128',route:'payer'},
+  {id:'aportal',l:'Automated Portal',d:'Availity · Submission Agent submits',route:'portal',mode:'Auto',warn:'Availity lists a portal, but Florida Humana HMO referrals must be faxed. Portal requests come back unprocessed.'},
+  {id:'eportal',l:'External Portal',d:'Availity · you submit in the portal',route:'portal',mode:'Manual',warn:'Availity lists a portal, but Florida Humana HMO referrals must be faxed.'},
+  {id:'manual',l:'Manual Entry',d:'Record a submission made by phone or another system',manual:1}];
+}
+function curMethod(){
+ if(S.rmManual)return 'manual';
+ const k=rk();if(k==='payer')return 'fpayer';if(k==='pcp'&&T.route!=='portalfax')return 'fpcp';
+ return rMode('portal',0)==='Manual'?'eportal':'aportal';
+}
+function setMethod(id,quiet){
+ const o=methodOpts().find(x=>x.id===id);if(!o)return;
+ S.rmManual=!!o.manual;
+ if(!o.manual){if(T.scn==='nw')RT().nw=o.route;else T.route=o.route;if(o.mode)RT().mode['portal0']=o.mode;if(o.route==='pcp'&&T.scn==='st'){S.st.faxFixed=true;S.st.pcpFax=SC().pcp.fax}}
+ if(!quiet)ev({icon:o.manual?'edit':o.route==='portal'?'globe':'printer',title:`Submission method set to <b>${o.l}</b>`,meta:`<span>${esc(o.d)}</span>`});
+ checkReady();
+}
+A.rmMethod=v=>{if(readOnly())return 'skip';setMethod(v);S.rmMOpen=false};
+A.rmMOpen=()=>{S.rmMOpen=!S.rmMOpen};
+document.addEventListener('mousedown',e=>{if(S.rmMOpen&&!e.target.closest('.ms-w')){S.rmMOpen=false;render()}});
+A.rmBack=()=>{S.rmStep='match';S.rmMOpen=false};
+
+/* --- Step changes --- */
+A.rmUse=()=>{if(readOnly())return 'skip';const cur=rmCur(),rec=rmRec();if(cur!==rec)rmApply(rec,true);
+ const r=routeInfo();ev({icon:'circleCheck',title:'Recipient confirmed',meta:`<span>${esc(r.r)}</span>`});S.rmStep='method'};
+A.rmPick=v=>{if(readOnly())return 'skip';rmApply(v);S.rmStep='method'};
+
+/* --- Submit: loading → success or error --- */
+const SUBSTEPS=()=>{const r=routeInfo(),n=attachedFiles().length;
+ return S.rmManual?[['Recording the submission','']]:
+  r.fax?[['Preparing the packet',`Cover sheet + ${n} documents · ${n*2+1} pages`],[`Faxing ${r.d}`,r.r],['Waiting for fax confirmation','']]
+  :[['Preparing the packet',`${n} documents`],[`Uploading to ${r.d}`,r.r],['Waiting for portal confirmation','']]};
+function doSubmit(){
+ if(S.submitting)return;
+ S.pop=null;S.submitting=true;S.subErr=null;S.subStep=0;S.subTries=(S.subTries||0)+1;
+ const steps=SUBSTEPS(),fail=T.subFail==='fail'&&S.subTries===1&&!S.rmManual,failAt=1;
+ const m=document.querySelector('#sec-sub');if(m)m.scrollIntoView({behavior:'smooth',block:'start'});
+ render();
+ const tick=()=>{
+  if(fail&&S.subStep===failAt){later(900,()=>{S.submitting=false;const r=routeInfo();
+    S.subErr=r.fax?{t:'The fax didn’t go through',d:`The line at ${r.d} was busy after 3 tries. 0 of ${attachedFiles().length*2+1} pages were delivered, so nothing reached ${r.r}.`,at:failAt}
+     :{t:'The portal submission didn’t finish',d:`${r.d} timed out after uploading 2 of ${attachedFiles().length} documents. Nothing was submitted.`,at:failAt};
+    ev({icon:'alertCircle',by:'Submission Agent',title:`Submission failed · ${esc(S.subErr.t)}`,meta:`<span>${esc(S.subErr.d)}</span>`});toast('Submission didn’t go through','alert')});return}
+  if(S.subStep>=steps.length-1){later(800,()=>{S.submitting=false;
+    if(S.rmManual){S.phase='submitted';S.refNo=(S.manRef||'').trim()||mkRef();S.payerRef=S.refNo;S.submittedAt=tmU(new Date());ev({big:1,icon:'edit',title:'Recorded a manual submission',meta:`<span>${esc(S.manVia||'Phone')} · ref #${esc(S.refNo)}</span>`})}
+    else submitEffects();
+    toast(`Submitted to ${PAYER().short}`,'circleCheck')});return}
+  later(850,()=>{S.subStep++;tick()});
+ };
+ tick();
+}
+A.subRetry=()=>{S.subErr=null;doSubmit();return 'skip'};
+A.subChange=()=>{S.subErr=null;S.rmStep='method'};
+A.toStatus=()=>{S.panel='status'};
+A.sendConf=()=>{toast(`Confirmation sent to ${S.confTo||confTo()}`,'check');return 'skip'};
+const confTo=()=>T.scn==='nw'?'admissions@bayviewrehab.org':'referrals@baycardiology.com';
+A.dlConf=()=>{toast('Downloading submission confirmation','download');return 'skip'};
+
+/* --- Views --- */
+function rmMini(){
+ const r=routeInfo(),pay=PAYER(),strong=rmCur()===rmRec();
+ const nm=S.rmManual?r.r:r.r,ini=nm.replace(/^Dr\.\s*/,'').split(/[\s—-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+ return `<div class="rm-box">
+  <div class="rm-top"><span class="rm-av">${ini}</span><div class="rm-n"><div class="rm-l">Recipient</div><div class="rm-nm"><b>${esc(nm)}</b>${strong?'<span class="rm-tag ok">Strong match</span>':''}</div></div>${readOnly()?'':`<button class="link sm" data-a="rmBack">Edit</button>`}</div>
+  <div class="rm-row"><span class="rm-ic">${ic('shield',16)}</span><div class="rm-c"><div class="rm-l">Payer</div><div class="rm-v">${esc(pay.name)} <span class="pchip">Primary</span></div></div></div></div>`;
+}
+function methodStep(){
+ const O=methodOpts(),cur=curMethod(),o=O.find(x=>x.id===cur)||O[0],iss=issues().filter(i=>i.id!=='fax'&&i.id!=='pfx'),ro=readOnly();
+ const dd=S.rmMOpen?`<div class="ms-dd" data-x="msdd">${O.map(x=>`<button class="ms-i ${x.id===cur?'on':''}" data-a="rmMethod" data-v="${x.id}"><span class="ms-ic">${ic(x.manual?'edit':x.route==='portal'?'globe':'printer',16)}</span><span class="ms-m"><span class="ms-l">${x.l}${x.rec?'<span class="rm-tag ok">Recommended</span>':''}${x.warn?'<span class="rm-tag warn">Not for this plan</span>':''}</span><span class="ms-d">${esc(x.d)}</span></span>${x.id===cur?`<span class="ms-ck">${ic('check',16)}</span>`:''}</button>`).join('')}</div>`:'';
+ const man=o.manual?`<div class="ms-man"><div><div class="rlb">Submitted via</div><select class="inp" data-bind="manVia">${['Phone','Payer website','Email','Other'].map(v=>`<option ${S.manVia===v?'selected':''}>${v}</option>`).join('')}</select></div><div><div class="rlb">Reference # (optional)</div><input class="inp" data-k="manRef" data-bind="manRef" value="${esc(S.manRef||'')}" placeholder="e.g. AET-PAC-1261842"></div></div>`:'';
+ const X=routeExtras(),cut=X.indexOf('<div class="rt-f">'),rest=cut<0?'':X.slice(cut);
+ const L=`<div class="rm-l-p" data-e="rm-method"><div class="rm-h"><div class="rm-t">Submission method</div><div class="rm-d">Choose how this case goes to ${esc(PAYER().short)}. Options depend on the plan and state.</div></div>
+  ${rmMini()}
+  <div><div class="rlb">Submission method</div><div class="ms-w"><button class="ms-b ${S.rmMOpen?'on':''}" data-a="rmMOpen" ${ro?'disabled':''}><span class="ms-ic">${ic(o.manual?'edit':o.route==='portal'?'globe':'printer',16)}</span><span class="ms-m"><span class="ms-l">${o.l}${o.rec?'<span class="rm-tag ok">Recommended</span>':''}</span><span class="ms-d">${esc(o.d)}</span></span>${ic('chevD',16)}</button>${dd}</div>
+   ${o.note?`<div class="ms-note">${ic('info',14)} ${esc(o.note)}</div>`:''}</div>
+  ${o.warn?`<div class="callout" data-e="ms-warn"><span class="o" style="display:inline-flex">${ic('flag',15)}</span><div class="grow">${esc(o.warn)}</div></div>`:''}
+  ${man}
+  ${iss.length?`<div class="ms-iss">${ic('alertCircle',14)} Fix ${iss.length} issue${iss.length>1?'s':''} before submitting. <button class="link sm" data-a="showIssues">Show issues</button></div>`:''}
+  <div class="ms-act"><button class="btn" data-a="rmBack">Back</button><button class="btn dark rm-cta" data-a="submit" ${iss.length||ro?'disabled':''}>${o.manual?'Submit':'Submit'}</button></div></div>`;
+ const r=routeInfo();
+ const R=o.manual?`<div class="rm-r-p pp-w"><div class="rm-stage ctr"><div class="pp"><div class="pp-h"><span class="pp-ic">${ic('edit',18)}</span><div class="pp-hm"><b>Manual entry</b><span>Use this if you already submitted outside Ascertain</span></div></div><div class="pp-sec">We’ll record</div><div class="pp-rows">${[['Payer',PAYER().name],['Submitted via',S.manVia||'Phone'],['Reference #',S.manRef||'—'],['Documents',`${attachedFiles().length} attached`]].map(([l,v])=>`<div class="pp-r"><span class="pp-l">${l}</span><span class="pp-v">${esc(v)}</span></div>`).join('')}</div><div class="pp-f m" style="font-size:12px;color:#868e96">Status checks start after you submit.</div></div></div></div>`
+  :r.fax?`<div class="rm-r-p"><div class="rm-stage"><div class="rm-sheet" style="transform:scale(${S.rmZ||1})">${faxSheet(380)}</div></div><div class="rm-tb"><button class="ib" data-a="rmCopy" data-tip="Copy link">${ic('copy2',16)}</button><span class="rm-tbd"></span><span class="rm-fn">Fax cover — ${esc(r.r.replace(/,.*$/,''))}.pdf</span><button class="ib" data-a="rmDl" data-tip="Download">${ic('download',16)}</button><span class="rm-tbd"></span><button class="ib" data-a="rmZoom" data-v=".1" data-tip="Zoom in">${ic('plus2',16)}</button><button class="ib" data-a="rmZoom" data-v="-.1" data-tip="Zoom out">${ic('minus',16)}</button><button class="ib" data-a="rmZr" data-tip="Reset">${ic('reload',16)}</button></div></div>`
+  :`<div class="rm-r-p pp-w"><div class="rm-stage ctr">${portalCard()}</div></div>`;
+ return `<div class="rm">${L}${R}</div>`;
+}
+function subProgress(err){
+ const steps=SUBSTEPS(),at=err?S.subErr.at:S.subStep;
+ return `<div class="sp-list">${steps.map(([t,d],i)=>{const st=err?(i<at?'done':i===at?'err':'todo'):(i<at?'done':i===at?'run':'todo');
+  return `<div class="sp-i ${st}" data-e="spi-${i}-${st}"><span class="sp-ic">${st==='done'?ic('circleCheck',16):st==='run'?spin(14):st==='err'?ic('alertCircle',16):ic('circle',16)}</span><span class="sp-m"><span class="sp-t">${esc(t)}</span>${d?`<span class="sp-d">${esc(d)}</span>`:''}</span></div>`}).join('')}</div>`;
+}
+function subView(){
+ const r=routeInfo(),pay=PAYER(),n=attachedFiles().length;
+ if(S.submitting)return `<div class="rs" data-e="rs-run"><div class="rs-t">Submitting to ${esc(pay.short)}…</div><div class="rs-d">${S.rmManual?'Recording your submission.':r.fax?`Sending an automated fax to ${esc(r.r)}.`:`Submitting through ${esc(r.d)}.`} You can leave this page.</div>
+  <div class="rs-card"><div class="rs-top">${subProgress(false)}</div></div></div>`;
+ if(S.subErr)return `<div class="rs" data-e="rs-err"><div class="rs-t">Submission didn’t go through</div><div class="rs-d">${esc(S.subErr.t)}. Nothing was sent to ${esc(pay.short)}, so you can try again.</div>
+  <div class="rs-card err"><div class="rs-top">${subProgress(true)}</div><div class="rs-bot"><div class="rs-bh">${ic('alertCircle',16)} What happened</div><div class="rs-bt">${esc(S.subErr.d)}</div></div></div>
+  <div class="rs-act"><button class="btn dark" data-a="subRetry">${ic('reload',14)} Retry submission</button><button class="btn" data-a="subChange">Change submission method</button></div></div>`;
+ const p=S.phase,ttl=p==='approved'?`Approved by ${esc(pay.short)}`:p==='denied'?`Denied by ${esc(pay.short)}`:'Success!';
+ const sub=p==='approved'?`Auth #${esc(S.authNo||'')} is on file.`:p==='denied'?'See the payer outcome for next steps.':`Prior authorization request has been submitted successfully to ${esc(r.r)}.`;
+ const how=S.rmManual?`${esc(S.manVia||'Manual entry')}`:r.fax?`Automated fax · ${esc(r.d)}`:`${rMode('portal',0)==='Manual'?'External portal':'Automated portal'} · ${esc(r.d)}`;
+ return `<div class="rs" data-e="rs-ok"><div class="rs-t">${ttl}</div><div class="rs-d">${sub}</div>
+  <div class="rs-card"><div class="rs-top"><div class="rs-lb">Submitted to <b>${esc(r.r)}</b></div><button class="iconbtn rs-dl" data-a="dlConf" data-tip="Download confirmation">${ic('download',18)}</button><div class="rs-big"><span>Ref #${esc(S.payerRef||S.refNo||'')}</span></div>
+   <div class="rs-meta"><span>${how}</span><i>·</i><span>${n} documents</span><i>·</i><span>${esc(S.submittedAt||'')}</span></div></div>
+   <div class="rs-bot"><div class="rs-bh">${ic('clock',16)} Automated status checks enabled</div><div class="rs-bt">The Status Agent checks with ${esc(pay.short)} every ${S.schedule||24} hours${VOICE_BLOCKED[S.vc.callab]?'':' and calls if there’s no update'}.</div></div></div>
+  <div class="rs-act"><button class="btn" data-a="toStatus">Continue to Status Check</button></div></div>`;
+}
+let _bsMatch;
+{_bsMatch=BODY.sub;BODY.sub=()=>{
+ if(isPost()||S.submitting||S.subErr)return subView();
+ if(S.rmStep==='method')return methodStep();
+ return _bsMatch();
+}}
+P.send=P.send||'<path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/>';
+
+/* --- Progress list: Submission step loading / error / continue --- */
+{const _sc=secCard;secCard=function(s,i){let h=_sc(s,i);
+ if(s.id==='sub'&&(isPost()||S.submitting||S.subErr))h=h.replace('<section class="card','<section class="card rspost');
+ return h}}
+
+{const _j=A.jump;A.jump=v=>{S.subErr=null;S.submitting=false;S.rmStep='match';S.rmManual=false;return _j(v)}}
 render();startIngest();
 </script>
 </body>
