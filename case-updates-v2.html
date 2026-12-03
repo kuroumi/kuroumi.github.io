@@ -1502,6 +1502,53 @@ button.rqf{border:1px solid var(--g2);background:#fff;border-radius:4px;padding:
 .banner .bh{border-bottom:1px solid var(--g1)!important;border-radius:8px!important}
 .ghl.hdrop .ghr.hgo{cursor:pointer;transition:background-color .15s ease}.ghl.hdrop .ghr.hgo:hover{background:#f8f9fa}.ghl.hdrop .ghr.hgo .iconbtn{color:#adb5bd}.ghl.hdrop .ghr.hgo:hover .iconbtn{color:#343a40}
 .insd{display:inline-block;width:7px;height:7px;border-radius:50%;background:#0ca678;margin:0 7px 1px 0;vertical-align:middle;cursor:help;box-shadow:0 0 0 2px #e6fcf5}.insd.off{background:#e03131;box-shadow:0 0 0 2px #fff5f5}
+
+/* 2.23 EXP-195 */
+.lk-row.nr .lk-lab{gap:4px 4px}
+.nr-l{margin-right:2px}
+.nr-rs{flex-basis:100%;font-size:12.5px;line-height:18px;color:#868e96}
+.nr-rs.bad{color:#495057}
+.nr-nf{flex-basis:100%;display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:17px;color:#868e96}
+.nr-nf svg{flex:none}
+.nr-c{font-size:12px;font-weight:400;color:#868e96;margin-left:4px}
+.nr-run{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#495057;background:#f8f9fa;border-radius:5px;padding:8px 10px;margin-bottom:-6px}
+.nr-st{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#495057;background:#f8f9fa;border-radius:6px;padding:14px 16px}
+.nr-st.bad{color:#c92a2a;background:#fff5f5}.nr-st span{flex:1}
+.nr-cap{font-size:11.5px;color:#adb5bd;font-weight:400}
+.lkt.proc{background:#f1f3f5;color:#495057;display:inline-flex;align-items:center;gap:4px}
+.fx-c{flex-basis:100%;margin-top:8px;border:1px solid #e9ecef;border-radius:6px;background:#fff;padding:10px 12px;cursor:default}
+.fx-h{display:flex;gap:10px;align-items:flex-start}
+.fx-ic{width:28px;height:28px;border-radius:50%;background:#e7f5ff;color:#1c7ed6;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.fx-m{display:flex;flex-direction:column;min-width:0}
+.fx-n{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fx-n b{font-size:13.5px;font-weight:500;color:#212529}
+.fx-s{font-size:12px;color:#868e96}
+.fx-pv{margin:10px 0 2px;padding:12px 14px;background:#f8f9fa;border-radius:5px;font-size:12.5px;line-height:18px;color:#495057}
+.fx-pv p{margin:6px 0 0}
+.fx-pt{font-weight:600;color:#212529}.fx-pm{font-size:11.5px;color:#868e96}
+.fx-pv.err{display:flex;align-items:center;gap:6px;color:#c92a2a;background:#fff5f5}
+.fx-a{display:flex;align-items:center;gap:6px;margin-top:10px}
+.fx-a .btn.xs{height:26px;gap:4px}
+
+/* 2.24 */
+.lk-row.nr .pri.na{color:#96d6bd}
+.lk-row.nr .nr-l[data-tip]{cursor:help;text-decoration:underline dotted #ced4da;text-underline-offset:4px}
+.lk-row.nr .nr-l[data-tip]:hover{text-decoration-color:#868e96}
+.nr-acts{display:inline-flex;align-items:center;gap:4px;flex:none;margin-top:-2px}
+.nr-rc{width:24px;height:24px;color:#868e96}.nr-rc:hover{background:#f1f3f5;color:#343a40}
+.nr-na{border-top:1px solid var(--g1);padding-top:12px}
+.nr-nat{display:flex;align-items:center;gap:6px;border:0;background:none;padding:6px 8px;font-size:13px;color:#495057;cursor:pointer;border-radius:5px;width:100%;text-align:left}
+.nr-nat:hover{background:#f8f9fa}
+.nr-nab .lk-row{opacity:.85}
+
+.lk-row.nr.shim{pointer-events:none}
+.lk-row.nr.shim .pri,.lk-row.nr.shim .nr-l,.lk-row.nr.shim .prb{position:relative;color:transparent!important;text-decoration:none!important}
+.lk-row.nr.shim .pri svg,.lk-row.nr.shim .prb *{opacity:0}
+.lk-row.nr.shim .pri::after,.lk-row.nr.shim .nr-l::after,.lk-row.nr.shim .prb::after{content:'';position:absolute;inset:2px 0;border-radius:4px;background:linear-gradient(90deg,#f1f3f5 25%,#e3e6ea 45%,#f1f3f5 65%);background-size:300% 100%;animation:nrsh 1.3s ease-in-out infinite}
+.lk-row.nr.shim .pri::after{inset:1px;border-radius:50%}
+.lk-row.nr.shim .prb{border-color:transparent!important;background:none!important}
+.lk-row.nr.shim .btn,.lk-row.nr.shim .nr-acts{opacity:.55}
+@keyframes nrsh{from{background-position:100% 0}to{background-position:0 0}}
 </style>
 </head>
 <body>
@@ -1727,9 +1774,7 @@ function allIssues0(){
  if(S.phase==='ingesting'||S.resolution||S.archived||(isPost()&&!S.reopen))return[];
  const a=[];
  if(T.scn==='nw'){
-  const pt=S.files.find(f=>f.cat==='PT eval'&&f.att);
-  if(!pt)a.push({id:'pt',sec:'att',sev:'block',title:'Add missing PT evaluation',why:`The plan won’t review a SNF admission without a PT evaluation from this stay. Epic is checked every 15 minutes (last check ${S.nw.lastCheck}).`,fix:{l:S.nw.checking?'Checking Epic…':'Check Epic now',a:'nwCheckPT'}});
-  else if(pt.rev==='pending')a.push({id:'pt',sec:'att',sev:'block',title:'Review PT evaluation',why:`The Documentation Agent attached “${pt.n}” when it arrived in Epic. Confirm it’s the right document before submitting.`,fix:{l:'Looks right',a:'docOk',v:pt.no}});
+  const nr=nwOpenReq();if(nr.length)a.push({id:'pt',sec:'att',sev:'block',title:`Resolve ${nr.length} required document${nr.length>1?'s':''}`,why:`${nr.slice(0,3).map(r=>r.label).join(' · ')}${nr.length>3?' · and more':''}. The plan won’t review the request without them.`});
   if(!S.nw.physOk)a.push({id:'phys',sec:'prov',sev:'block',title:'Confirm accepting physician',why:`${esc(S.nw.phys)} was filled in from Bayview’s directory. The plan returns SNF requests when the accepting physician isn’t confirmed with the facility.`,fix:{l:'Confirm physician',a:'nwConfirmPhys'}});
   if(!S.nw.secQueued)a.push({id:'sec',sec:'ins',sev:'info',title:'Queue NY Medicaid (LTC) as secondary payer',why:'Came in automatically from the CarePort referral. Medicaid needs its own request after the primary decides, so this doesn’t block submitting to Aetna.',fix:{l:'Queue after primary',a:'nwQueueSec'}});
  }else{
@@ -1744,7 +1789,7 @@ function allIssues0(){
 const issues=()=>allIssues().filter(i=>i.sev!=='info');
 const attachedFiles=()=>S.files.filter(f=>f.att);
 const pendingFiles=()=>({add:[],rem:[]});
-function reqState(r){
+function reqState0(r){
  const m=S.files.filter(f=>r.cats.includes(f.cat)),att=m.filter(f=>f.att);
  if(att.some(f=>f.rev==='pending'))return{st:'review',files:att};
  if(att.length)return{st:'met',files:att};
@@ -3646,7 +3691,7 @@ function proto(){
    ${T.scn==='st'?`<div class="prow"><span class="plab">Plan</span>${seg('plan',T.plan,[['HMO','HMO'],['PPO','PPO']])}</div>
    <div class="prow"><span class="plab">Routing</span>${sel('T.route',[['pcp','Fax to PCP'],['payer','Fax to payer'],['portal','Portal'],['portalfax','Portal shown, routes by fax']],T.route)}</div>`:''}
    <div class="prow"><span class="plab">Readiness checks</span>${seg('readiness',T.readiness?'on':'off',[['on','On'],['off','Off']])}</div>
-   <div class="prow"><span class="plab">Epic documents</span>${seg('docsMode',T.docsMode||'ok',[['ok','All found'],['unread','One can’t be read'],['none','None found']])}</div>
+   ${T.scn==='nw'?`<div class="prow"><span class="plab">Fetch Now</span>${seg('fxMode',T.fxMode||'ok',[['ok','Normal'],['unavailable','Epic down'],['no_mrn','No MRN'],['patient_not_found','No patient'],['preview_failed','Preview fails']])}</div><div class="prow"><span class="plab">Req. check</span>${seg('evalMode',T.evalMode||'ok',[['ok','Succeeds'],['failed','Fails'],['none','No ruleset']])}</div>`:`<div class="prow"><span class="plab">Epic documents</span>${seg('docsMode',T.docsMode||'ok',[['ok','All found'],['unread','One can’t be read'],['none','None found']])}</div>`}
    <div class="prow"><span class="plab">Submission</span>${seg('subFail',T.subFail||'ok',[['ok','Succeeds'],['fail','Fails once']])}</div>
    <div class="prow"><span class="plab">Voice AI</span>${sel('vc.callab',Object.entries(CALLAB),S.vc.callab)}</div>
   </div>`:''}`);
@@ -3813,7 +3858,7 @@ function attachments(){
  const cnt=`<button class="attc" data-a="browse" data-tip="See what’s attached to this case">${ic('docs',16)}<span><b>${n}</b> document${n===1?'':'s'} attached</span></button>`;
  h=h.replace('<button class="btn" data-a="browse">Browse</button></div>',cnt+'</div>');
  h=h.replace('<button class="btn up" data-a="upload"','<div class="prbar-r"><button class="btn" data-a="browse">Browse</button><button class="btn up" data-a="upload"');
- h=h.replace(/data-a="reqFetch"/g,'data-tip="Asks automation to search Epic again and attach the document if it’s now available" data-a="reqFetch"');
+ h=h.replace(/data-a="reqFetch"/g,'data-tip="Scan and import from Epic" data-a="reqFetch"');
  h=h.replace(/(<button class="btn up" data-a="upload"[^>]*>[\s\S]*?Upload<\/button>)/,'$1</div>');
  // Search Epic: own query + results dropdown
  h=h.replace(/<div class="srch">([\s\S]*?)<input placeholder="Search Epic" data-k="fileQ" data-bind="fileQ" value="[^"]*" data-enter="browse">/,
@@ -3883,7 +3928,7 @@ function lkRow(r){
  let act='',sub='';
  if(st==='missing'&&!locked){
   const fid=r.g==='req'?r.id:r.fetch;const fr=fid&&reqs().find(x=>x.id===fid);
-  if(fr){const busy=(fr.epic&&S.nw?.checking)||S.fetchReq===fr.id;act=`<button class="btn xs" data-a="reqFetch" data-v="${fr.id}" data-tip="Asks automation to search Epic again and attach the document if it’s now available" ${busy?'disabled':''}>${busy?spin(12)+' Fetching…':'Fetch Now'}</button>`}
+  if(fr){const busy=(fr.epic&&S.nw?.checking)||S.fetchReq===fr.id;act=`<button class="btn xs" data-a="reqFetch" data-v="${fr.id}" data-tip="Scan and import from Epic" ${busy?'disabled':''}>${busy?spin(12)+' Fetching…':'Fetch Now'}</button>`}
  }
  if(st==='review'&&!locked){const f=fs.find(x=>x.rev==='pending');act=prReviewBtns(f)}
  return `<div class="lk-row ${lit?'lit':''}" data-a="lnk" data-v="r:${r.id}" data-e="lkr-${r.id}-${st}">${lkIcon(st,r.opt,st==='missing'?(r.why||(r.opt?'Optional — not attached yet':'No attached document covers this yet')):'')}<span class="lk-lab">${esc(r.label)}${badges}${sub}</span>${act}</div>`;
@@ -4061,7 +4106,7 @@ function lkRow(r){
  const badges=fs.map(f=>`<button class="prb ${f.rev==='pending'?'out':''}" data-a="preview" data-v="${f.no}" data-tip="${esc(f.n)}">${f.no}</button>`).join('');
  const fid=r.g==='req'?r.id:r.fetch,fr=fid&&reqs().find(x=>x.id===fid),miss=fr&&S.miss&&S.miss[fr.id];
  let act='',sub='';
- if(st==='missing'&&!locked&&fr){const busy=(fr.epic&&S.nw?.checking)||S.fetchReq===fr.id,other=fetchBusy()&&!busy;act=`<button class="btn xs ${miss&&!busy?'err':''}" data-a="reqFetch" data-v="${fr.id}" data-tip="${other?'Wait for the current fetch to finish':'Asks automation to search Epic again and attach the document if it’s now available'}" ${busy||other?'disabled':''}>${busy?spin(12)+' Fetching…':miss?ic('reload',12)+' Retry':'Fetch Now'}</button>`}
+ if(st==='missing'&&!locked&&fr){const busy=(fr.epic&&S.nw?.checking)||S.fetchReq===fr.id,other=fetchBusy()&&!busy;act=`<button class="btn xs ${miss&&!busy?'err':''}" data-a="reqFetch" data-v="${fr.id}" data-tip="${other?'Wait for the current fetch to finish':'Asks automation to search Epic again and attach the document if it’s now available'}" ${busy||other?'disabled':''}>${busy?spin(12)+' Importing…':miss?ic('reload',12)+' Retry Import':'Auto Import'}</button>`}
  if(st==='review'&&!locked){const f=fs.find(x=>x.rev==='pending');if(f)act=prReviewBtns(f)}
  const tag=st==='missing'&&!isPost()?`<span class="lk-req ${r.opt?'opt':''}">${r.opt?'Optional':'Required'}</span>`:'';
  if(r.tree&&st!=='review'){const cs=r.tree.c.map(c=>({...c,ok:condOk(c)})),pick=st==='met'?cs.find(c=>c.ok):cs.find(c=>!c.ok),open=S.treeOpen&&S.treeOpen[r.id];
@@ -4096,7 +4141,7 @@ function cqView(){
    :`<div class="cq-box">${['Yes','No'].map((o,k)=>`<button class="cq-opt ${s.ans===k?'on':''}" data-a="cqAns" data-v="${q.id}:${k}" ${locked?'disabled':''}><span class="cq-r"></span>${o}${s.ans===k?cnt:''}</button>`).join('')}</div>`;
   const fr=q.fetch&&reqs().find(x=>x.id===q.fetch),busy=fr&&((fr.epic&&S.nw?.checking)||S.fetchReq===fr.id),other=fr&&fetchBusy()&&!busy,miss=fr&&S.miss&&S.miss[fr.id];
   let line='';
-  if(s.ans===null)line=`<div class="cq-st no">${ic('alertCircle',14)}<span class="cq-tx">Unanswered — no attached document supports this.${miss?` <span class="m">Epic last searched ${miss}.</span>`:''} ${fr&&!locked?`<button class="link sm" data-a="reqFetch" data-v="${fr.id}" ${busy||other?'disabled':''}>${busy?'Fetching…':miss?'Retry':'Fetch from Epic'}</button>`:''}</span></div>`;
+  if(s.ans===null)line=`<div class="cq-st no">${ic('alertCircle',14)}<span class="cq-tx">Unanswered — no attached document supports this.${miss?` <span class="m">Epic last searched ${miss}.</span>`:''} ${fr&&!locked?`<button class="link sm" data-a="reqFetch" data-v="${fr.id}" ${busy||other?'disabled':''}>${busy?'Importing…':miss?'Retry Import':'Auto Import'}</button>`:''}</span></div>`;
   else if(s.by==='you')line=`<div class="cq-st">Answered by you${s.fs.length&&!locked?` · <button class="link sm" data-a="cqReset" data-v="${q.id}">Use the document’s answer</button>`:''}</div>`;
   else if(s.by==='review')line=`<div class="cq-st rev">From a document that needs review</div>`;
   return `<div class="cq ${lit?'lit':''} ${s.ans===null?'un':''}" data-e="cq-${q.id}"><div class="cq-q"><span class="cq-i">${i+1}.</span><span>${esc(q.t)}</span></div>${body}${line}</div>`}).join('');
@@ -4215,7 +4260,7 @@ A.epixImport=v=>{const x=metaPool().find(m=>m.no===v);if(!x)return 'skip';S.epix
  later(900,()=>{S.epixAdding=null;const f=importMeta(x);ev({icon:'docs',by:'Documentation Agent',title:`Imported <b>${esc(f.cat)}</b> from Epic`,meta:`<span>${esc(f.n)} · stored in Ascertain, not attached</span>`});toast(`Imported ${f.n}`,'docs')})};
 
 /* --- Payer Requirements: Attachments / Clinical Questionnaire tabs --- */
-function attachments(){
+function attachmentsSt(){
  syncDocs();const tab=S.prTab||'att',un=cqOpen();
  const seg=`<div class="cqseg"><button class="${tab==='att'?'on':''}" data-a="prTab" data-v="att">Attachments</button><button class="${tab==='cq'?'on':''}" data-a="prTab" data-v="cq">Clinical Questionnaire${un&&!isPost()?`<span class="cqdot" data-tip="${un} unanswered">${un}</span>`:''}</button></div>`;
  return `${lkBar()}<div class="lk"><div class="lk-l">${seg}${tab==='cq'?`<div class="lk-g cqw" data-e="cqv">${cqView()}</div>`:lkLeft()}</div><div class="lk-rp">${lkRight()}</div></div>`;
@@ -4450,7 +4495,7 @@ function prSegs(){
  return {segs,met:Math.min(met,tot),tot,R,Q};
 }
 const ord={met:0,review:1,miss:2,opt:3};
-function prHead(hico){
+function prHeadOld(hico){
  const p=prSegs(),A_=[...p.R,...p.Q];p.miss=A_.filter(x=>x.st==='miss').length;p.rev=A_.filter(x=>x.st==='review').length;
  return `<div class="pr-hc"><div class="pr-t"><span>Payer Requirements</span></div>
   <div class="pr-s">${p.met} of ${p.tot} met${p.miss?`<span class="m"> · ${p.miss} missing</span>`:''}${p.rev?`<span class="m"> · ${p.rev} need${p.rev>1?'':'s'} review</span>`:''}</div>
@@ -4677,6 +4722,224 @@ function topbar(){
  return h;
 }
 
+
+/* ================= 2.23: Northwell Payer Requirements from prototype data (EXP-195) ================= */
+const EXP={"_about": {"what": "Mock data for the Payer Requirements prototype (Northwell / CCA post-acute). Revision 2: checked against the real rulesets and the open PRs (EXP-3274 #4232, EXP-2155 #4233, EXP-3275 #4236).", "phi": "None. Every name, date, ID and quote is mock. Authors are 'Mock …' placeholders. Dates are in January 2000.", "scenario": "Mock stay: admitted Jan 1, 2000. Evaluation ran Jan 4. Ruleset: CAP SAR (variant for CAP below).", "assumed_decisions": ["Epic card title uses a readable kind label: 'MD progress note · Mock Physician B, MD · 01/02/2000'. As built today (EXP-2155) it uses the raw Epic note type: 'Progress Notes · Mock Physician B, MD · 01/02/2000'. Most Epic notes are 'Progress Notes', so the raw form makes cards look alike.", "Cards have no category. CCA documents carry no category today.", "Fetch Now appears only on rows that Epic can fill (see fetchable_labels), and only when the row has no attached document. Rows that are attached but not met show the reason, with no Fetch Now.", "Grouping follows Northwell's agreed rule changes (EXP-3619, not built yet): social work moves to Advisory; the RN note is needed only for wound, skin or behavioral cases. Labels are the current labels. EXP-3619 may rename them."], "rules_for_the_design": ["Use the labels exactly as given. The product keys on them.", "CCA checks give yes or no (MET / NOT_MET). 'Can't tell' happens only when the case has no documents or the check itself fails.", "Most Advisory rows pass because they do not apply (no surgery, no IV, no dialysis). They show green with no document chips.", "Dates on cards are dates only, no time. Times exist only on a Fetch Now candidate.", "Reasons are one plain sentence, judged to the day, not to the hour.", "No page counts. File size is available.", "The check reads at most 25 documents per case.", "Hide Medical Necessity (not in the Northwell MVP). Hide Search Epic and Browse (V2).", "Upload accepts PDF only today. CarePort files can be any type. Only PDF, text and images are read by the check."]}, "REQBY": {"nw": [{"id": "hp", "label": "H&P", "group": "required", "fetchable": true}, {"id": "md", "label": "MD progress note", "group": "required", "fetchable": true}, {"id": "rncp", "label": "RN care plan note", "group": "required", "fetchable": false}, {"id": "rnpn", "label": "RN progress note", "group": "required", "fetchable": false}, {"id": "pte", "label": "PT initial evaluation note / PT re-evaluation note", "group": "required", "fetchable": true}, {"id": "ptp", "label": "PT progress note / PT treatment note", "group": "required", "fetchable": true}, {"id": "pri", "label": "PRI", "group": "required", "fetchable": false}, {"id": "sw", "label": "Social work assessment / Care Management Significant Event", "group": "advisory", "fetchable": true}, {"id": "mar", "label": "MAR", "group": "advisory", "fetchable": false}, {"id": "bop", "label": "Brief Operative note", "group": "advisory", "fetchable": false}, {"id": "op", "label": "Operative note", "group": "advisory", "fetchable": true}, {"id": "ote", "label": "OT initial evaluation note", "group": "advisory", "fetchable": true}, {"id": "otp", "label": "OT progress note / OT treatment note", "group": "advisory", "fetchable": true}, {"id": "ste", "label": "ST initial evaluation note", "group": "advisory", "fetchable": true}, {"id": "stp", "label": "ST progress note / ST treatment note", "group": "advisory", "fetchable": false}, {"id": "nut", "label": "Nutrition note", "group": "advisory", "fetchable": false}, {"id": "ivm", "label": "IV therapy medication statement", "group": "advisory", "fetchable": false}, {"id": "ivl", "label": "IV therapy line placement note", "group": "advisory", "fetchable": false}, {"id": "resp", "label": "Respiratory order and note", "group": "advisory", "fetchable": false}, {"id": "neph", "label": "Nephrology consult", "group": "advisory", "fetchable": false}, {"id": "dial", "label": "Dialysis access note", "group": "advisory", "fetchable": false}], "_hidden_structural_rows": ["Advisory checks never block"], "cap_variant": {"_note": "Plain CAP (not SAR) cases. No PRI, and only 3 Advisory rows (plus social work after EXP-3619).", "required": ["H&P", "MD progress note", "RN care plan note", "RN progress note", "PT initial evaluation note / PT re-evaluation note", "PT progress note / PT treatment note"], "advisory": ["Social work assessment / Care Management Significant Event", "MAR", "Brief Operative note", "Operative note"]}}, "FILESBY": {"nw": [{"no": 1, "position": 1, "n": "H&P · Mock Physician A, DO · 01/01/2000", "src": "EPIC", "d": "Jan 1, 2000", "size": "318 KB", "t": "pdf", "addedBy": "user", "status": "COMPLETED"}, {"no": 2, "position": 2, "n": "MD progress note · Mock Physician B, MD · 01/02/2000", "src": "EPIC", "d": "Jan 2, 2000", "size": "142 KB", "t": "pdf", "addedBy": "user", "status": "COMPLETED"}, {"no": 3, "position": 3, "n": "PT evaluation · Mock Therapist A, PT · 01/02/2000", "src": "EPIC", "d": "Jan 2, 2000", "size": "204 KB", "t": "pdf", "addedBy": "user", "status": "COMPLETED"}, {"no": 4, "position": 4, "n": "MOCK PRI Form Self Scoring.pdf", "src": "CAREPORT", "d": "Jan 3, 2000", "size": "96 KB", "t": "pdf", "addedBy": "auto", "status": "COMPLETED"}, {"no": 5, "position": 5, "n": "MOCK Discharge Plan.docx", "src": "CAREPORT", "d": "Jan 3, 2000", "size": "88 KB", "t": "docx", "addedBy": "auto", "status": "ERROR", "edge_case": "Not read by the check (not PDF, text or image). The exact status for a .docx needs checking."}, {"no": 6, "position": 6, "n": "MOCK Insurance Card.png", "src": "CAREPORT", "d": "Jan 1, 2000", "size": "84 KB", "t": "png", "addedBy": "auto", "status": "COMPLETED"}, {"no": 7, "position": 7, "n": "MOCK medication list.pdf", "src": "UPLOAD", "d": "Jan 4, 2000", "size": "54 KB", "t": "pdf", "addedBy": "user", "status": "PROCESSING", "edge_case": "Just uploaded. Not counted until processing completes; then the check runs again."}], "_fields": {"n": "Epic: display name. Others: the file name (CarePort file name = CarePort description + extension).", "src": "EPIC, CAREPORT or UPLOAD. Can be empty for some older rows.", "d": "Original creation date (date only), else the date it was added.", "addedBy": "auto = added by the system (CarePort sync). user = uploaded, or attached through Fetch Now, by a coordinator.", "status": "CREATED, PROCESSING, COMPLETED, ERROR or SKIPPED_AI. Only COMPLETED documents are checked.", "position": "Card order. Drag to reorder."}}, "requirement_states": {"_note": "State per row for the mock case. outcome = what the check returns. cites = card numbers, each with the quote the check used. reason = the plain-language sentence.", "evaluation": {"status": "SUCCEEDED", "ran": "Jan 4, 2000"}, "nw": {"hp": {"outcome": "MET", "cites": [{"no": 1, "quote": "Mock history of present illness text."}], "row": "met"}, "md": {"outcome": "NOT_MET", "cites": [{"no": 2, "quote": "Mock assessment and plan text."}], "reason": "The most recent physician progress note is from Jan 2, earlier than the previous day.", "row": "attached_not_met"}, "rncp": {"outcome": "NOT_MET", "cites": [], "reason": "No RN care plan from this stay is in the documents.", "row": "missing_not_fetchable"}, "rnpn": {"outcome": "MET", "cites": [], "reason": "The documents show no wound care, skin assessment or behavioral issue, so an RN progress note is not needed.", "row": "met_not_applicable"}, "pte": {"outcome": "NOT_MET", "cites": [{"no": 3, "quote": "Mock transfers and ambulation assessment text."}], "reason": "The PT evaluation does not assess toilet transfers.", "row": "attached_not_met"}, "ptp": {"outcome": "NOT_MET", "cites": [], "reason": "No PT progress or treatment note from the last 48 hours is in the documents.", "row": "missing_fetchable"}, "pri": {"outcome": "NOT_MET", "cites": [{"no": 4, "quote": "Mock PRI page 1 text."}], "reason": "The PRI is not signed and only page 1 of 4 is included.", "row": "attached_not_met"}, "sw": {"outcome": "NOT_MET", "cites": [], "reason": "No social work or care management note from this stay is in the documents.", "row": "advisory_missing_fetchable"}, "mar": {"outcome": "NOT_MET", "cites": [], "reason": "No medication administration record is in the documents.", "row": "advisory_missing_not_fetchable"}, "bop": {"outcome": "NOT_MET", "cites": [], "reason": "The documents show surgery, but no brief operative note is included.", "row": "advisory_missing_not_fetchable"}, "op": {"outcome": "NOT_MET", "cites": [], "reason": "The documents show surgery, but no operative note is included.", "row": "advisory_missing_fetchable"}, "ote": {"outcome": "NOT_MET", "cites": [], "reason": "No OT evaluation from this stay is in the documents.", "row": "advisory_missing_fetchable"}, "otp": {"outcome": "NOT_MET", "cites": [], "reason": "No OT progress or treatment note is in the documents.", "row": "advisory_missing_fetchable"}, "ste": {"outcome": "MET", "cites": [], "reason": "The documents show no speech or swallowing therapy need.", "row": "met_not_applicable"}, "stp": {"outcome": "MET", "cites": [], "reason": "The documents show no speech or swallowing therapy need.", "row": "met_not_applicable"}, "nut": {"outcome": "MET", "cites": [], "reason": "The documents show no feeding tube or IV nutrition.", "row": "met_not_applicable"}, "ivm": {"outcome": "MET", "cites": [], "reason": "The documents show no IV therapy.", "row": "met_not_applicable"}, "ivl": {"outcome": "MET", "cites": [], "reason": "The documents show no IV therapy.", "row": "met_not_applicable"}, "resp": {"outcome": "MET", "cites": [], "reason": "The documents show no respiratory support.", "row": "met_not_applicable"}, "neph": {"outcome": "MET", "cites": [], "reason": "The documents show no dialysis or kidney care.", "row": "met_not_applicable"}, "dial": {"outcome": "MET", "cites": [], "reason": "The documents show no dialysis or kidney care.", "row": "met_not_applicable"}}, "row_kinds": {"met": "Green. Chips for cited documents.", "met_not_applicable": "Green, no chips. Common on Advisory rows. The reason says why it does not apply.", "attached_not_met": "Not met, with chips and the reason. No Fetch Now.", "missing_fetchable": "Not met, no chips, Fetch Now.", "missing_not_fetchable": "Not met, no chips, no Fetch Now (Epic has no source for this document).", "advisory_missing_fetchable": "Advisory, not met, Fetch Now.", "advisory_missing_not_fetchable": "Advisory, not met, no Fetch Now."}, "edge_cases": ["Citations are optional in CCA checks: a met row can have no chips.", "A chip can point to a document of another type (for example a row citing the H&P)."], "section_level_states": [{"status": "QUEUED", "copy_hint": "Waiting to check requirements."}, {"status": "RUNNING", "copy_hint": "Checking requirements after a document changed."}, {"status": "FAILED", "copy_hint": "We couldn't check the requirements. Try again."}, {"state": "INDETERMINATE / NO_DOCUMENTS", "copy_hint": "No documents on this case yet."}, {"state": "INDETERMINATE / EVALUATION_FAILED (one row)", "copy_hint": "This row couldn't be checked. There is no plain-language reason in this case."}, {"state": "no_ruleset", "copy_hint": "This case type has no document requirements."}]}, "fetchable_labels": ["H&P", "MD progress note", "PT initial evaluation note / PT re-evaluation note", "PT progress note / PT treatment note", "Social work assessment / Care Management Significant Event", "Operative note", "OT initial evaluation note", "OT progress note / OT treatment note", "ST initial evaluation note"], "fetch_now_results": {"_note": "What Fetch Now returns. The coordinator previews a candidate, then clicks Attach or Dismiss. Nothing attaches without a click.", "ptp_candidate": {"result": "candidate", "candidate": {"display_name": "PT progress note · Mock Therapist A, PT · 01/03/2000", "kind": "pt_progress", "credential": "PT", "note_type": "Progress Notes", "author": "Mock Therapist A, PT", "written": "Jan 3, 2000 at 2:22 PM", "status": "final"}}, "ptp_next_after_dismiss": {"result": "candidate", "candidate": {"display_name": "PT progress note · Mock Therapist B, PTA · 01/02/2000", "kind": "pt_progress", "credential": "PTA", "note_type": "Progress Notes", "author": "Mock Therapist B, PTA", "written": "Jan 2, 2000 at 3:40 PM", "status": "final"}}, "ote_candidate_preliminary": {"result": "candidate", "candidate": {"display_name": "OT evaluation · Mock OT A, OTR/L · 01/03/2000", "kind": "ot_evaluation", "credential": "OTR/L", "note_type": "Evaluation", "author": "Mock OT A, OTR/L", "written": "Jan 3, 2000 at 3:20 PM", "status": "preliminary"}, "edge_case": "Preliminary notes are offered when no final one exists. Show a Preliminary marker."}, "op_candidate": {"result": "candidate", "candidate": {"display_name": "Operative note · Mock Surgeon A, MD · 01/02/2000", "kind": "op_note", "credential": "MD", "note_type": "Op Note", "author": "Mock Surgeon A, MD", "written": "Jan 2, 2000 at 1:05 PM", "status": "final"}}, "otp_not_found": {"result": "not_found", "reason": "all_rejected", "copy_hint": "Not found in Epic", "why": "Epic has only 'Missed Occupational Therapy Note' hold notes for this stay. Hold notes are never offered."}, "sw_not_found": {"result": "not_found", "reason": "all_rejected", "copy_hint": "Not found in Epic"}, "unavailable": {"result": "unavailable", "reasons": ["fetch_failed", "list_truncated", "timed_out", "no_current_encounter"], "copy_hint": "Epic didn't respond. Try again."}, "no_mrn": {"result": "no_mrn", "copy_hint": "This patient has no MRN, so we can't look them up in Epic."}, "patient_not_found": {"result": "patient_not_found", "copy_hint": "We couldn't find this patient in Epic."}, "preview_failed": {"result": "preview_failed", "copy_hint": "We couldn't open this document. Try again, or dismiss it.", "why": "Rendering the Epic note to PDF failed (empty, unsupported or error)."}}, "EPIC_EXTRA": {"_note": "V2 only (drawer and search). What a real stay holds, in raw Epic terms. kind = the document type we recognise, or null.", "nw": [{"note_type": "Progress Notes", "author": "Mock Therapist A, PT", "written": "Jan 3, 2000", "status": "final", "kind": "pt_progress"}, {"note_type": "Progress Notes", "author": "Mock Therapist A, PT", "written": "Jan 3, 2000", "status": "final", "kind": null, "edge_case": "Body starts 'Missed Physical Therapy Note' (therapy did not happen). Never offered."}, {"note_type": "Evaluation", "author": "Mock OT A, OTR/L", "written": "Jan 3, 2000", "status": "preliminary", "kind": "ot_evaluation"}, {"note_type": "Progress Notes", "author": "Mock Social Worker A, LCSW", "written": "Jan 2, 2000", "status": "final", "kind": "sw_note"}, {"note_type": "Progress Notes", "author": "Mock Nurse A, RN", "written": "Jan 3, 2000", "status": "final", "kind": null, "edge_case": "RN case-manager note. RN notes have no kind, and care-management notes by RNs are not offered for social work."}, {"note_type": "Progress Notes", "author": "Mock Dietitian A, RD", "written": "Jan 2, 2000", "status": "final", "kind": null, "edge_case": "Nutrition has no kind yet."}, {"note_type": "Op Note", "author": "Mock Surgeon A, MD", "written": "Jan 2, 2000", "status": "final", "kind": "op_note"}, {"note_type": "Assessment & Plan Note", "author": "Mock Physician A, DO", "written": "Jan 3, 2000", "status": "amended", "kind": null, "edge_case": "Short note about one problem. About two thirds of clinical notes. Never offered."}, {"note_type": "Progress Notes", "author": "Mock Resident", "written": "Jan 3, 2000", "status": "final", "kind": null, "edge_case": "No credential on the author (about 2% of notes, usually a resident). Not offered as an MD progress note."}, {"note_type": "Interval H&P Note", "author": "Mock Physician A, DO", "written": "Jan 2, 2000", "status": "final", "kind": null, "edge_case": "Says the H&P was reviewed with no changes. Not an H&P."}, {"note_type": "POCT Glucose", "author": null, "written": "Jan 3, 2000", "status": "final", "kind": null}, {"note_type": "Comprehensive Metabolic Panel", "author": null, "written": "Jan 3, 2000", "status": "final", "kind": null}, {"note_type": "Reportability Response", "author": null, "written": "Jan 1, 2000", "status": "final", "kind": null}], "_display_when_missing": {"author": "Unknown author", "date": "Unknown date"}}, "volume_hint": {"_note": "For lists, scroll and empty states. From 7 real stays (counts only).", "documents_per_stay": {"min": 39, "median": 194, "max": 1529}, "clinical_notes_share": "about half", "physician_a_and_p_share_of_clinical_notes": "about two thirds", "epic_listing_time_seconds": {"typical_stay": "under 3", "seven_week_stay": "about 14"}}};
+const NWROWS=EXP.REQBY.nw;
+const SRCL={EPIC:'Epic',CAREPORT:'CarePort',UPLOAD:'Upload','':'—'};
+const KIND=n=>/^H&P/.test(n)?'H&P':/^MD progress/.test(n)?'MD progress note':/^PT evaluation/.test(n)?'PT eval':/^PT progress/.test(n)?'PT progress note':/PRI/.test(n)?'PRI':/Discharge Plan/i.test(n)?'Discharge plan':/Insurance Card/i.test(n)?'Insurance card':/medication list/i.test(n)?'Medication list':/^OT evaluation/.test(n)?'OT evaluation':/^Operative/.test(n)?'Operative note':'Document';
+FILESBY.nw=EXP.FILESBY.nw.map(f=>({n:f.n,src:f.src,d:f.d,s:f.size,t:f.t,att:1,status:f.status,addedBy:f.addedBy,auto:f.addedBy==='auto'?1:0,user:f.addedBy==='user'?1:0,cat:KIND(f.n),edge:f.edge_case}));
+REQBY.nw=NWROWS.map(r=>({id:r.id,label:r.label,opt:r.group==='advisory',fetchable:r.fetchable,nwr:1,cats:[]}));
+Object.assign(PT_EVAL,{n:'PT progress note · Mock Therapist A, PT · 01/03/2000',src:'EPIC',cat:'PT progress note',s:'121 KB',t:'pdf',status:'COMPLETED',addedBy:'user'});
+T.fxMode=T.fxMode||'ok';T.evalMode=T.evalMode||'ok';
+A.fxMode=v=>{if(T.fxMode===v)return 'skip';T.fxMode=v;S.fx={};toast(`Fetch Now: ${({ok:'normal results',unavailable:'Epic down',no_mrn:'no MRN',patient_not_found:'patient not in Epic',preview_failed:'preview fails'})[v]}`,'docs')};
+A.evalMode=v=>{if(T.evalMode===v)return 'skip';T.evalMode=v;S.eval=v==='failed'?'FAILED':'SUCCEEDED'};
+
+const isNW=()=>T.scn==='nw';
+const nwRow=id=>NWROWS.find(r=>r.id===id);
+function rq(){
+ if(S.rq)return S.rq;
+ const base=JSON.parse(JSON.stringify(EXP.requirement_states.nw));
+ if(['ready','submitted','approved'].includes(T.stage)){
+  S.files.forEach(f=>{if(f.n===PT_EVAL.n){f.d='Jan 3, 2000';f.status='COMPLETED';f.addedBy='user'}});
+  const pt=S.files.find(f=>f.n===PT_EVAL.n);
+  NWROWS.filter(r=>r.group==='required').forEach(r=>{const s=base[r.id];if(s.outcome!=='MET'){s.outcome='MET';s.row='met';delete s.reason;if(r.id==='ptp'&&pt)s.cites=[{no:pt.no,quote:'Mock treatment session text.'}]}});
+  const m=S.files.find(f=>f.status==='PROCESSING');if(m)m.status='COMPLETED';
+ }
+ S.rq=base;S.eval=T.evalMode==='failed'?'FAILED':'SUCCEEDED';S.evalAt=EXP.requirement_states.evaluation.ran;
+ return S.rq;
+}
+const rowMet=id=>rq()[id]?.outcome==='MET';
+function nwOpenReq(){if(!isNW()||S.phase==='ingesting')return [];return NWROWS.filter(r=>r.group==='required'&&!rowMet(r.id))}
+function reqState(r){
+ if(r.nwr){const s=rq()[r.id],fs=(s?.cites||[]).map(c=>S.files.find(f=>f.no===c.no)).filter(Boolean);return s&&s.outcome==='MET'?{st:'met',files:fs}:{st:'missing',files:fs}}
+ return reqState0(r);
+}
+
+/* --- re-check after a document changes --- */
+function nwRecheck(fn,quiet,rows){
+ S.eval='RUNNING';S.evalRows=rows||null;render();
+ later(1700,()=>{if(fn)fn();S.evalRows=null;S.eval=T.evalMode==='failed'?'FAILED':'SUCCEEDED';S.evalAt='Just now';if(!quiet)ev({icon:'refresh',by:'Documentation Agent',title:'Re-checked document requirements',meta:`<span>${NWROWS.filter(r=>r.group==='required'&&rowMet(r.id)).length} of ${NWROWS.filter(r=>r.group==='required').length} required met</span>`});checkReady()});
+}
+A.nwRecheck=()=>{if(S.eval==='RUNNING')return 'skip';if(T.evalMode==='failed')T.evalMode='ok';nwRecheck(null)};
+function nwProc(){
+ const f=S.files.find(x=>x.att&&x.status==='PROCESSING');
+ if(!f||S._procT)return;S._procT=1;
+ setTimeout(()=>{if(!S.files.includes(f))return;f.status='COMPLETED';S._procT=0;nwRecheck(null,true,[]);},5000);
+}
+
+/* --- Fetch Now: candidate → Preview / Dismiss / Attach --- */
+const FXC={ptp:['ptp_candidate','ptp_next_after_dismiss'],ote:['ote_candidate_preliminary'],op:['op_candidate']};
+const FXNF={otp:'otp_not_found',sw:'sw_not_found'};
+const fxBusy=()=>Object.values(S.fx||{}).some(x=>x==='loading');
+A.fxGo=id=>{if(readOnly()||fxBusy())return 'skip';S.fx=S.fx||{};S.fx[id]='loading';S.fxPrev=null;
+ later(1300,()=>{const m=T.fxMode;
+  if(m!=='ok'&&m!=='preview_failed'){S.fx[id]={res:'error',copy:EXP.fetch_now_results[m].copy_hint};return}
+  const L=(FXC[id]||[]).map(k=>EXP.fetch_now_results[k].candidate);
+  S.fx[id]=L.length?{res:'candidate',list:L,i:0}:{res:'not_found',copy:'Not found in Epic',why:FXNF[id]?EXP.fetch_now_results[FXNF[id]].why:''};
+ })};
+A.fxPrev=id=>{S.fxPrev=S.fxPrev===id?null:id};
+A.fxDismiss=id=>{const x=S.fx[id];if(!x||x.res!=='candidate')return;x.i++;S.fxPrev=null;
+ ev({icon:'x',title:`Dismissed an Epic match for <b>${esc(nwRow(id).label)}</b>`,meta:`<span>${esc(x.list[x.i-1].display_name)}</span>`});
+ if(x.i>=x.list.length)S.fx[id]={res:'not_found',copy:'No other matches in Epic'}};
+A.fxAttach=id=>{const x=S.fx[id];if(!x||x.res!=='candidate')return;const c=x.list[x.i];
+ const no=Math.max(...S.files.map(f=>f.no))+1;
+ const f={n:c.display_name,src:'EPIC',d:c.written.replace(/ at .*/,''),s:(90+no*13)+' KB',t:'pdf',att:true,sel:true,status:'PROCESSING',addedBy:'user',user:1,cat:KIND(c.display_name),no,prelim:c.status==='preliminary'};
+ S.files.push(f);S.fx[id]='attached';S.fxPrev=null;
+ ev({icon:'docs',title:`Attached <b>${esc(nwRow(id).label)}</b> from Epic`,meta:`<span>${esc(c.display_name)}${c.status==='preliminary'?' · preliminary':''}</span>`});
+ toast(`Attached ${c.display_name}`,'docs');
+ setTimeout(()=>{f.status='COMPLETED';nwRecheck(()=>{const s=rq()[id];s.outcome='MET';s.row='met';s.cites=[{no:f.no,quote:'Mock note text.'}];delete s.reason;S.fx[id]=null},false,[id])},900);
+};
+{const _dd=A.docDetach;A.docDetach=v=>{const r=_dd(v);if(!isNW())return r;const no=+v,hit=Object.entries(rq()).filter(([id,s])=>(s.cites||[]).some(c=>c.no===no)).map(([id])=>id);
+ nwRecheck(()=>{Object.entries(rq()).forEach(([id,s])=>{if(!(s.cites||[]).some(c=>c.no===no))return;s.cites=s.cites.filter(c=>c.no!==no);
+  if(!s.cites.length&&s.outcome==='MET'){const row=nwRow(id);s.outcome='NOT_MET';s.row=row.fetchable?'missing_fetchable':'missing_not_fetchable';s.reason=`No ${row.label} is in the documents.`}})},false,hit);return r}}
+
+/* --- Views --- */
+function nwRowView(r){
+ const s=rq()[r.id]||{},met=s.outcome==='MET',adv=r.group==='advisory',locked=attLocked(),lit=S.lnk==='r:'+r.id||(S.lnk&&S.lnk.startsWith('f:')&&(s.cites||[]).some(c=>'f:'+c.no===S.lnk));
+ const icon=met?`<span class="pri g">${ic('circleCheck',16)}</span>`:adv?`<span class="pri" style="color:#adb5bd">${ic('circle',16)}</span>`:`<span class="pri r">${ic('alertCircle',16)}</span>`;
+ const chips=(s.cites||[]).map(c=>`<button class="prb" data-a="preview" data-v="${c.no}" data-tip="“${esc(c.quote)}”">${c.no}</button>`).join('');
+ const reason=s.reason?`<span class="nr-rs ${met?'':adv?'':'bad'}">${esc(s.reason)}</span>`:'';
+ const canFetch=!met&&r.fetchable&&!(s.cites||[]).length&&!locked;
+ const fx=(S.fx||{})[r.id];let act='',sub='';
+ if(canFetch){
+  if(fx==='loading')act=`<button class="btn xs" disabled>${spin(12)} Searching Epic…</button>`;
+  else if(fx==='attached')sub=`<span class="nr-nf" data-e="nfa-${r.id}">${spin(12)} Attached from Epic · checking…</span>`;
+  else if(!fx)act=`<button class="btn xs" data-a="fxGo" data-v="${r.id}" ${fxBusy()?'disabled data-tip="Wait for the current fetch to finish"':''}>Fetch Now</button>`;
+  else if(fx.res==='not_found')act=`<button class="btn xs" data-a="fxGo" data-v="${r.id}" ${fxBusy()?'disabled':''}>${ic('reload',12)} Retry</button>`,sub=`<span class="nr-nf" data-e="nf-${r.id}">${ic('search',12)} ${esc(fx.copy)}${fx.why?`<span class="m"> · Only hold notes exist for this stay.</span>`:''}</span>`;
+  else if(fx.res==='error')act=`<button class="btn xs err" data-a="fxGo" data-v="${r.id}" ${fxBusy()?'disabled':''}>${ic('reload',12)} Try again</button>`,sub=`<span class="lk-err">${ic('alertCircle',12)}${esc(fx.copy)}</span>`;
+ }
+ let cand='';
+ if(canFetch&&fx&&fx.res==='candidate'){const c=fx.list[fx.i],pv=S.fxPrev===r.id,pf=T.fxMode==='preview_failed';
+  cand=`<div class="fx-c" data-e="fx-${r.id}-${fx.i}"><div class="fx-h"><span class="fx-ic">${ic('docs',16)}</span><div class="fx-m"><div class="fx-n"><b>${esc(c.display_name)}</b>${c.status==='preliminary'?'<span class="lkt warn">Preliminary</span>':''}</div><span class="fx-s">Found in Epic · ${esc(c.note_type)} · written ${esc(c.written)}</span></div></div>
+   ${pv?(pf?`<div class="fx-pv err">${ic('alertCircle',14)} ${esc(EXP.fetch_now_results.preview_failed.copy_hint)}</div>`:`<div class="fx-pv"><div class="fx-pt">${esc(c.display_name.split(' · ')[0])}</div><div class="fx-pm">${esc(c.author)} · ${esc(c.written)}${c.status==='preliminary'?' · Preliminary':''}</div><p>Mock note text. Patient seen for skilled therapy. Transfers, gait and safety reviewed. Plan of care continues.</p></div>`):''}
+   <div class="fx-a"><button class="btn xs" data-a="fxPrev" data-v="${r.id}">${ic('eye',14)} ${pv?'Hide preview':'Preview'}</button><span style="flex:1"></span><button class="btn xs" data-a="fxDismiss" data-v="${r.id}">Dismiss</button><button class="btn xs dark" data-a="fxAttach" data-v="${r.id}">Attach</button></div></div>`}
+ return `<div class="lk-row nr ${lit?'lit':''}" data-a="lnk" data-v="r:${r.id}" data-e="nr-${r.id}-${met?1:0}">${icon}<span class="lk-lab"><span class="nr-l">${esc(r.label)}</span>${chips}${reason}${sub}${cand}</span>${act}</div>`;
+}
+function nwLeft(){
+ if(T.evalMode==='none')return `<div class="nr-st">${ic('info',16)} This case type has no document requirements.</div>`;
+ if(!S.files.some(f=>f.att&&f.status==='COMPLETED'))return `<div class="nr-st">${ic('docs',16)} No documents on this case yet.</div>`;
+ if(S.eval==='FAILED')return `<div class="nr-st bad">${ic('alertCircle',16)}<span>We couldn't check the requirements. Try again.</span><button class="btn xs" data-a="nwRecheck">${ic('reload',12)} Try again</button></div>`;
+ const req=NWROWS.filter(r=>r.group==='required'),adv=NWROWS.filter(r=>r.group==='advisory');
+ const run=S.eval==='RUNNING'?`<div class="nr-run" data-e="nrrun">${spin(13)} Checking requirements after a document changed.</div>`:S.eval==='QUEUED'?`<div class="nr-run">${spin(13)} Waiting to check requirements.</div>`:'';
+ return `${run}<div class="lk-g"><div class="lk-h">Required <span class="nr-c">${req.filter(r=>rowMet(r.id)).length} of ${req.length}</span></div>${req.map(nwRowView).join('')}</div>
+  <div class="lk-g"><div class="lk-h">Advisory <span class="nr-c">Advisory checks never block</span></div>${adv.map(nwRowView).join('')}</div>`;
+}
+function nwRight(){
+ const fs=S.files.filter(f=>f.att),L=S.lnk&&S.lnk.startsWith('r:')?new Set((rq()[S.lnk.slice(2)]?.cites||[]).map(c=>c.no)):null,locked=attLocked();
+ const cited=no=>NWROWS.filter(r=>(rq()[r.id]?.cites||[]).some(c=>c.no===no)).length;
+ const card=f=>{const n=cited(f.no),lit=L&&L.has(f.no);
+  const tag=f.status==='ERROR'?`<span class="lkt warn" data-tip="Not read by the check. Only PDF, text and images are read.">${ic('alertCircle',12)} Can’t be read</span>`
+   :f.status==='PROCESSING'?`<span class="lkt proc">${spin(10)} Processing</span>`
+   :f.prelim?'<span class="lkt warn">Preliminary</span>'
+   :`<span class="lkt ${f.addedBy==='auto'?'auto':'user'}">${f.addedBy==='auto'?'Auto Attached':'User Added'}</span>`;
+  const use=f.status==='COMPLETED'?`<span class="${n?'':'none'}">${n?`${n} rule${n>1?'s':''}`:'Not cited'}</span>`:'<span class="m">Not checked</span>';
+  return `<div class="lkc ${S.lnk==='f:'+f.no?'sel':''} ${lit?'lit':''} ${f.status==='ERROR'?'warn':''}" data-a="lnk" data-v="f:${f.no}" data-e="nc-${f.no}">
+   <div class="lkc-1"><span class="lkc-g">${ic('grip',14)}</span><span class="lkc-n">${f.no} · ${esc(f.n)}</span><span class="lkc-act"><button class="ib" data-a="preview" data-v="${f.no}" data-tip="Preview">${ic('eye',15)}</button>${locked?'':`<button class="ib" data-a="docDetach" data-v="${f.no}" data-tip="Detach from case">${ic('trash',15)}</button>`}</span></div>
+   <div class="lkc-2"><span>${esc(f.d||'Unknown date')}</span><i>·</i><span>${SRCL[f.src||'']||'—'}</span><i>·</i><span>${esc(f.s||'')}</span><i>·</i>${use}${tag}</div></div>`};
+ return `<div class="lk-rh"><b>Attached documents</b><span>· ${fs.length}</span><span style="flex:1"></span><span class="nr-cap">The check reads up to 25</span></div><div class="lk-files ${fs.length>10?'scroll':''}">${fs.map(card).join('')||`<div class="lk-empty">${ic('docs',20)}<b>No documents on this case yet</b><span>Upload a PDF or use Fetch Now.</span></div>`}</div>`;
+}
+function nwBar(){
+ const locked=attLocked();
+ return `<div class="prbar lk-bar"><div class="prbar-l"><span class="lkchk">${S.eval==='RUNNING'?spin(12)+' Checking…':`Requirements checked ${esc(S.evalAt||'')}`}</span><button class="iconbtn lkre" data-a="nwRecheck" data-tip="Rescan all files" ${S.eval==='RUNNING'?'disabled':''}>${ic('reload',16)}</button></div>
+  <div class="prbar-r"><button class="btn up" data-a="upload" data-tip="PDF only" ${locked?'disabled':''}>${ic('upload',16)} Upload</button></div></div>`;
+}
+function attachments(){
+ if(!isNW())return attachmentsSt();
+ rq();nwProc();
+ return `${nwBar()}<div class="lk"><div class="lk-l">${nwLeft()}</div><div class="lk-rp">${nwRight()}</div></div>`;
+}
+function prHead(hico){
+ if(!isNW())return prHeadOld(hico);
+ const req=NWROWS.filter(r=>r.group==='required'),met=req.filter(r=>rowMet(r.id)).length,miss=req.length-met;
+ return `<div class="pr-hc"><div class="pr-t"><span>Payer Requirements</span></div>
+  <div class="pr-s">${met} of ${req.length} required met${miss?`<span class="m"> · ${miss} not met</span>`:''}<span class="m"> · Advisory checks never block</span></div>
+  <div class="pr-bars">${req.map(r=>rowMet(r.id)?'met':'miss').sort().map(c=>`<i class="${c}"></i>`).join('')}</div></div>`;
+}
+
+/* ================= 2.24: Northwell rules polish — hover reasons, resolve actions, not-needed group ================= */
+const isNA=id=>rq()[id]?.row==='met_not_applicable';
+const MOCKUP={rncp:'MOCK RN care plan note.pdf',mar:'MOCK MAR.pdf',bop:'MOCK Brief Operative note.pdf',md:'MOCK MD progress note (replacement).pdf',pte:'MOCK PT evaluation (replacement).pdf',pri:'MOCK PRI Form signed.pdf'};
+function nwAddDoc(id,replace){
+ const row=nwRow(id),s=rq()[id],no=Math.max(...S.files.map(f=>f.no))+1;
+ const old=replace?(s.cites||[]).map(c=>c.no):[];
+ const f={n:MOCKUP[id]||`MOCK ${row.label}.pdf`,src:'UPLOAD',d:'Jan 4, 2000',s:(60+no*11)+' KB',t:'pdf',att:true,sel:true,status:'PROCESSING',addedBy:'user',user:1,cat:'Document',no};
+ S.files.push(f);
+ old.forEach(n=>{const o=S.files.find(x=>x.no===n);if(o&&!NWROWS.some(r=>r.id!==id&&(rq()[r.id]?.cites||[]).some(c=>c.no===n))){o.att=false;o.sel=false}});
+ ev({icon:'upload',title:`${replace?'Replaced':'Uploaded'} <b>${esc(row.label)}</b>`,meta:`<span>${esc(f.n)}</span>`});
+ toast(`${replace?'Replaced with':'Uploaded'} ${f.n}`,'upload');
+ setTimeout(()=>{f.status='COMPLETED';nwRecheck(()=>{s.outcome='MET';s.row='met';s.cites=[{no:f.no,quote:'Mock note text.'}];delete s.reason},false,[id])},900);
+}
+A.nwUpload=id=>{if(readOnly())return 'skip';nwAddDoc(id,false)};
+A.nwReplace=id=>{if(readOnly())return 'skip';nwAddDoc(id,true)};
+A.nwRowCheck=id=>{if(readOnly())return 'skip';S.rowRun=S.rowRun||{};S.rowRun[id]=1;
+ later(1300,()=>{delete S.rowRun[id];const s=rq()[id];toast(s.outcome==='MET'?'Met':`Still not met. ${s.reason||''}`,'refresh')})};
+A.naToggle=()=>{S.naOpen=!S.naOpen};
+
+function nwRowView(r){
+ const s=rq()[r.id]||{},met=s.outcome==='MET',adv=r.group==='advisory',na=s.row==='met_not_applicable',locked=attLocked(),cites=s.cites||[];
+ const lit=S.lnk==='r:'+r.id||(S.lnk&&S.lnk.startsWith('f:')&&cites.some(c=>'f:'+c.no===S.lnk));
+ const icon=met?`<span class="pri ${na?'na':'g'}">${ic('circleCheck',16)}</span>`:adv?`<span class="pri" style="color:#adb5bd">${ic('circle',16)}</span>`:`<span class="pri r">${ic('alertCircle',16)}</span>`;
+ const chips=cites.map(c=>`<button class="prb" data-a="preview" data-v="${c.no}" data-tip="Open document ${c.no}">${c.no}</button>`).join('');
+ const tip=s.reason?` data-tip="${esc(s.reason)}"`:'';
+ const fx=(S.fx||{})[r.id],run=S.rowRun&&S.rowRun[r.id];let act='',sub='';
+ if(!met&&!locked){
+  if(fx==='attached'||(fx==null&&S.files.some(f=>f.status==='PROCESSING'&&f.src==='UPLOAD'&&f.n===(MOCKUP[r.id]||`MOCK ${r.label}.pdf`))))sub=`<span class="nr-nf">${spin(12)} Checking new document…</span>`;
+  else if(cites.length){
+   act=`<span class="nr-acts">${run?`<button class="btn xs" disabled>${spin(12)} Rescanning…</button>`:`<button class="btn xs" data-a="nwRowCheck" data-v="${r.id}" data-tip="Scan the attached document again">Rescan File</button><button class="btn xs" data-a="nwReplace" data-v="${r.id}" data-tip="Upload a document to replace ${cites.map(c=>'#'+c.no).join(', ')}">Replace</button>`}</span>`;
+  }else{
+   if(fx==='loading')act=`<button class="btn xs" disabled>${spin(12)} Scanning Epic…</button>`;
+   else if(!fx)act=`<button class="btn xs" data-a="fxGo" data-v="${r.id}" ${fxBusy()?'disabled data-tip="Wait for the current import"':'data-tip="Scan and import from Epic"'}>Auto Import</button>`;
+   else if(fx.res==='not_found')act=`<span class="nr-acts"><button class="btn xs" data-a="fxGo" data-v="${r.id}" ${fxBusy()?'disabled':''}>Retry Import</button><button class="btn xs" data-a="nwUpload" data-v="${r.id}">Upload</button></span>`,sub=`<span class="nr-nf">${esc(fx.copy)}</span>`;
+   else if(fx.res==='error')act=`<span class="nr-acts"><button class="btn xs err" data-a="fxGo" data-v="${r.id}" ${fxBusy()?'disabled':''}>Retry Import</button><button class="btn xs" data-a="nwUpload" data-v="${r.id}">Upload</button></span>`,sub=`<span class="lk-err">${ic('alertCircle',12)}${esc(fx.copy)}</span>`;
+  }
+ }
+ let cand='';
+ if(!met&&!locked&&fx&&fx.res==='candidate'){const c=fx.list[fx.i],pv=S.fxPrev===r.id,pf=T.fxMode==='preview_failed';
+  cand=`<div class="fx-c" data-e="fx-${r.id}-${fx.i}"><div class="fx-h"><span class="fx-ic">${ic('docs',16)}</span><div class="fx-m"><div class="fx-n"><b>${esc(c.display_name)}</b>${c.status==='preliminary'?'<span class="lkt warn">Preliminary</span>':''}</div><span class="fx-s">Found in Epic · ${esc(c.written)}</span></div></div>
+   ${pv?(pf?`<div class="fx-pv err">${ic('alertCircle',14)} ${esc(EXP.fetch_now_results.preview_failed.copy_hint)}</div>`:`<div class="fx-pv"><div class="fx-pt">${esc(c.display_name.split(' · ')[0])}</div><div class="fx-pm">${esc(c.author)} · ${esc(c.written)}${c.status==='preliminary'?' · Preliminary':''}</div><p>Mock note text. Patient seen for skilled therapy. Transfers, gait and safety reviewed. Plan of care continues.</p></div>`):''}
+   <div class="fx-a"><button class="btn xs" data-a="fxPrev" data-v="${r.id}">${ic('eye',14)} ${pv?'Hide':'Preview'}</button><span style="flex:1"></span><button class="btn xs" data-a="fxDismiss" data-v="${r.id}">Dismiss</button><button class="btn xs dark" data-a="fxAttach" data-v="${r.id}">Attach</button></div></div>`}
+ const shim=(S.eval==='RUNNING'&&(!S.evalRows||S.evalRows.includes(r.id)))||fx==='loading'||run||fx==='attached';
+ return `<div class="lk-row nr ${lit?'lit':''} ${na?'na':''} ${shim?'shim':''}" data-a="lnk" data-v="r:${r.id}" data-e="nr-${r.id}-${met?1:0}">${icon}<span class="lk-lab"><span class="nr-l"${tip}>${esc(r.label)}</span>${chips}${sub}${cand}</span>${act}</div>`;
+}
+function nwLeft(){
+ if(T.evalMode==='none')return `<div class="nr-st">${ic('info',16)} This case type has no document requirements.</div>`;
+ if(!S.files.some(f=>f.att&&f.status==='COMPLETED'))return `<div class="nr-st">${ic('docs',16)} No documents on this case yet.</div>`;
+ if(S.eval==='FAILED')return `<div class="nr-st bad">${ic('alertCircle',16)}<span>We couldn't check the requirements.</span><button class="btn xs" data-a="nwRecheck">Rescan Files</button></div>`;
+ const req=NWROWS.filter(r=>r.group==='required'),adv=NWROWS.filter(r=>r.group==='advisory'),advOn=adv.filter(r=>!isNA(r.id)),advNA=adv.filter(r=>isNA(r.id));
+ const run=S.eval==='RUNNING'?`<div class="nr-run" data-e="nrrun">${spin(13)} Checking requirements…</div>`:S.eval==='QUEUED'?`<div class="nr-run">${spin(13)} Waiting to check…</div>`:'';
+ const na=advNA.length?`<div class="nr-na ${S.naOpen?'open':''}"><button class="nr-nat" data-a="naToggle"><span class="m" style="display:inline-flex">${ic(S.naOpen?'chevU':'chevD',14)}</span>Not needed for this case<span class="nr-c">${advNA.length}</span></button>${S.naOpen?`<div class="nr-nab" data-e="nrnab">${advNA.map(nwRowView).join('')}</div>`:''}</div>`:'';
+ return `${run}<div class="lk-g"><div class="lk-h">Required ${qm('Must be met before you can submit.')}<span class="nr-c">${req.filter(r=>rowMet(r.id)).length} of ${req.length}</span></div>${req.map(nwRowView).join('')}</div>
+  <div class="lk-g"><div class="lk-h">Advisory ${qm('Recommended. These don’t stop you from submitting.')}<span class="nr-c">${advOn.filter(r=>rowMet(r.id)).length} of ${advOn.length}</span></div>${advOn.map(nwRowView).join('')}${na}</div>`;
+}
+function prHead(hico){
+ if(!isNW())return prHeadOld(hico);
+ const req=NWROWS.filter(r=>r.group==='required'),met=req.filter(r=>rowMet(r.id)).length,miss=req.length-met;
+ return `<div class="pr-hc"><div class="pr-t"><span>Payer Requirements</span></div>
+  <div class="pr-s">${met} of ${req.length} required met${miss?`<span class="m"> · ${miss} to fix</span>`:''}</div>
+  <div class="pr-bars">${req.map(r=>rowMet(r.id)?'met':'miss').sort().map(c=>`<i class="${c}"></i>`).join('')}</div></div>`;
+}
+
+/* ================= 2.25: Required / Recommended / Not needed; Fetch Now on every missing rule ================= */
+function nwLeft(){
+ if(T.evalMode==='none')return `<div class="nr-st">${ic('info',16)} This case type has no document requirements.</div>`;
+ if(!S.files.some(f=>f.att&&f.status==='COMPLETED'))return `<div class="nr-st">${ic('docs',16)} No documents on this case yet.</div>`;
+ if(S.eval==='FAILED')return `<div class="nr-st bad">${ic('alertCircle',16)}<span>We couldn't check the requirements.</span><button class="btn xs" data-a="nwRecheck">Rescan Files</button></div>`;
+ const on=r=>!isNA(r.id),req=NWROWS.filter(r=>r.group==='required'&&on(r)),rec=NWROWS.filter(r=>r.group==='advisory'&&on(r)),na=NWROWS.filter(r=>isNA(r.id));
+ const run='';
+ const grp=(t,tip,L)=>L.length?`<div class="lk-g"><div class="lk-h">${t} ${qm(tip)}<span class="nr-c">${L.filter(r=>rowMet(r.id)).length} of ${L.length}</span></div>${L.map(nwRowView).join('')}</div>`:'';
+ const nag=na.length?`<div class="nr-na ${S.naOpen?'open':''}"><button class="nr-nat" data-a="naToggle"><span class="m" style="display:inline-flex">${ic(S.naOpen?'chevU':'chevD',14)}</span>Not needed for this case ${qm('The documents show these don’t apply. Hover a rule to see why.')}<span class="nr-c">${na.length}</span></button>${S.naOpen?`<div class="nr-nab" data-e="nrnab">${na.map(nwRowView).join('')}</div>`:''}</div>`:'';
+ return `${run}${grp('Required','Must be met before you can submit.',req)}${grp('Recommended','Helps the payer review. Won’t stop you from submitting.',rec)}${nag}`;
+}
+function prHead(hico){
+ if(!isNW())return prHeadOld(hico);
+ const req=NWROWS.filter(r=>r.group==='required'&&!isNA(r.id)),met=req.filter(r=>rowMet(r.id)).length,miss=req.length-met;
+ return `<div class="pr-hc"><div class="pr-t"><span>Payer Requirements</span></div>
+  <div class="pr-s">${met} of ${req.length} required met${miss?`<span class="m"> · ${miss} to fix</span>`:''}</div>
+  <div class="pr-bars">${req.map(r=>rowMet(r.id)?'met':'miss').sort().map(c=>`<i class="${c}"></i>`).join('')}</div></div>`;
+}
+
+S=fresh();
 render();startIngest();
 </script>
 </body>
